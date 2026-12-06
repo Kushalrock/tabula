@@ -1,0 +1,44 @@
+# Production: Bun + Hono → Postgres. HTTPS and the domain come from a reverse proxy in front of the
+# server (Traefik via Dokploy, Caddy, nginx). Copy .env.example to .env and fill it in. See docs/OPERATIONS.md.
+name: tabula
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tabula
+      POSTGRES_PASSWORD: ${TABULA_DB_PASSWORD:?set in .env}
+      POSTGRES_DB: tabula
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tabula"]
+      interval: 5s
+      retries: 10
+
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://tabula:${TABULA_DB_PASSWORD}@db:5432/tabula
+      PORT: "8788"
+      SECRET_KEY: ${SECRET_KEY:?set in .env}
+      BACKUP_DIR: /data/backups
+      FILES_DIR: /data/files
+      TABULA_TZ: ${TABULA_TZ:-Asia/Kolkata}
+    volumes:
+      - data:/data
+    expose:
+      - "8788"
+    # Publish on the host instead if your reverse proxy runs outside this Compose project:
+    # ports:
+    #   - "127.0.0.1:8788:8788"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:
+  data:

@@ -1,0 +1,65 @@
+{
+  "id": "generic",
+  "name": "Any bank (fallback)",
+  "about": "Tried after a bank's own patterns. Indian-style alerts: Rs./INR/₹ amounts, debited/credited wording.",
+  "email_senders": [],
+  "sms_senders": [],
+  "app_packages": [],
+  "ignore": [
+    "\\bOTP\\b",
+    "one[- ]time password",
+    "\\bdeclined\\b",
+    "\\b(?:has|was) failed\\b|\\btransaction failed\\b",
+    "statement (?:is|has been) (?:ready|generated)",
+    "minimum amount due",
+    "payment (?:is )?due",
+    "\\bwill be (?:auto[- ]?)?(?:debited|charged|deducted|credited)\\b",
+    "\\bpre-?approved\\b",
+    "\\bapply now\\b"
+  ],
+  "patterns": [
+    {
+      "direction": "expense",
+      "regex": "(?:Rs\\.?|INR|₹)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)\\s*(?:has\\s+been\\s+|was\\s+|is\\s+)?(?:debited|spent|paid|deducted|withdrawn|charged)"
+    },
+    {
+      "direction": "expense",
+      "regex": "(?:debited|spent|used|charged|paid)\\b[^.]{0,80}?(?:Rs\\.?|INR|₹)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)"
+    },
+    {
+      "direction": "income",
+      "regex": "(?:Rs\\.?|INR|₹)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)\\s*(?:has\\s+been\\s+|was\\s+|is\\s+)?(?:credited|received|deposited|refunded)"
+    },
+    {
+      "direction": "income",
+      "regex": "(?:credited|received|deposited|refunded)\\b[^.]{0,80}?(?:Rs\\.?|INR|₹)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)"
+    },
+    {
+      "direction": "expense",
+      "regex": "card\\s+(?:no\\.?\\s*)?(?:ending(?: with)?\\s*)?[x*•]*\\d{4}\\b[^.]{0,48}?\\b(?:for|of)\\s+(?:Rs\\.?|INR|₹)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)\\s+(?:at\\s+(?<merchant>[A-Za-z][^.]*?)(?=\\s+on\\s+\\d|\\.|$)|on\\b)"
+    }
+  ],
+  "samples": [
+    {
+      "text": "Dear Customer, Rs.450.00 has been debited from account **1234 to VPA swiggy@icici SWIGGY on 02-12-26.",
+      "expect": { "direction": "expense", "amount": 45000, "last4": "1234" }
+    },
+    {
+      "text": "INR 28,000.00 credited to your A/c XX9876 on 01-Dec-26 by NEFT from MOSAIC FOODS.",
+      "expect": { "direction": "income", "amount": 2800000, "last4": "9876" }
+    },
+    {
+      "text": "₹1,240 spent on your card ending 4417 at Britto's.",
+      "expect": { "direction": "expense", "amount": 124000, "last4": "4417" }
+    },
+    { "text": "Your OTP for transaction of Rs. 1,240.00 is 482913.", "expect": null },
+    { "text": "Your transaction of Rs. 500 was declined.", "expect": null },
+    { "text": "Your credit card statement is ready. Total due Rs 48,210.", "expect": null },
+    {
+      "text": "Thank you for using your Bank Credit Card ending 4417 for Rs 1240.00 at SWIGGY on 02-12-2026 20:15:33.",
+      "expect": { "direction": "expense", "amount": 124000, "last4": "4417", "merchant": "SWIGGY", "rule": "generic" }
+    },
+    { "text": "Rs.500 will be debited from your A/c XX1234 on 05-12-26 towards your SIP.", "expect": null },
+    { "text": "Get 10% cashback up to Rs 150 on your Credit Card for transactions of Rs 500 at Amazon. T&C apply.", "expect": null }
+  ]
+}

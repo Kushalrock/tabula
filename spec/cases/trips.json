@@ -1,0 +1,730 @@
+{
+ "about": "tripSummary in shared/src/trips.ts and app/lib/shared/trips.dart. Amounts in paise.",
+ "cases": [
+  {
+   "about": "split dinner, a friend paid the cab, a just-me treat and a transfer to review",
+   "event": {
+    "updated_at": "0000000000001:0000:t",
+    "deleted": false,
+    "id": "goa",
+    "name": "Goa",
+    "kind": "trip",
+    "start": "2026-12-10",
+    "end": null,
+    "budget": 2000000,
+    "currency": "INR",
+    "member_ids": [
+     "asha",
+     "ravi"
+    ],
+    "colour": "#2F3E6B",
+    "settled": false,
+    "archived": false
+   },
+   "leaveOutPersonal": false,
+   "data": {
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d1",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "dinner at the shack",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d2",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "cab",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "travel",
+      "paid_by": "asha"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d3",
+      "kind": "expense",
+      "amount": 45000,
+      "currency": "INR",
+      "base_amount": 45000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "ice cream",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "food",
+      "just_me": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "t1",
+      "kind": "transfer",
+      "amount": 500000,
+      "currency": "INR",
+      "base_amount": 500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "to wallet",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "to_account_id": "cash"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "x1",
+      "kind": "expense",
+      "amount": 10000,
+      "currency": "INR",
+      "base_amount": 10000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "other trip",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "phone",
+      "event_id": "manali"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s1",
+      "entry_id": "d1",
+      "person_id": null,
+      "owed": 100000,
+      "paid": 300000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s2",
+      "entry_id": "d1",
+      "person_id": "asha",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s3",
+      "entry_id": "d1",
+      "person_id": "ravi",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s4",
+      "entry_id": "d2",
+      "person_id": null,
+      "owed": 45000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s5",
+      "entry_id": "d2",
+      "person_id": "asha",
+      "owed": 45000,
+      "paid": 90000
+     }
+    ],
+    "people": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "asha",
+      "name": "Asha",
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ravi",
+      "name": "Ravi",
+      "archived": false
+     }
+    ],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 1
+     }
+    ]
+   },
+   "expect": {
+    "total": 435000,
+    "mine": 190000,
+    "budget": 2000000,
+    "days": 2,
+    "perPerson": [
+     {
+      "id": "me",
+      "name": "You",
+      "paid": 345000,
+      "owed": 190000,
+      "net": 155000
+     },
+     {
+      "id": "asha",
+      "name": "Asha",
+      "paid": 90000,
+      "owed": 145000,
+      "net": -55000
+     },
+     {
+      "id": "ravi",
+      "name": "Ravi",
+      "paid": 0,
+      "owed": 100000,
+      "net": -100000
+     }
+    ],
+    "payments": [
+     {
+      "from": "ravi",
+      "to": "me",
+      "amount": 100000
+     },
+     {
+      "from": "asha",
+      "to": "me",
+      "amount": 55000
+     }
+    ],
+    "byDay": [
+     {
+      "date": "2026-12-10",
+      "total": 300000,
+      "count": 1
+     },
+     {
+      "date": "2026-12-11",
+      "total": 135000,
+      "count": 2
+     }
+    ],
+    "byCategory": [
+     {
+      "id": "food",
+      "total": 345000
+     },
+     {
+      "id": "travel",
+      "total": 90000
+     }
+    ],
+    "review": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "t1",
+      "kind": "transfer",
+      "amount": 500000,
+      "currency": "INR",
+      "base_amount": 500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "to wallet",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "to_account_id": "cash"
+     }
+    ],
+    "finePrint": {
+     "priciestDay": {
+      "date": "2026-12-10",
+      "total": 300000
+     },
+     "dinners": 1,
+     "cheapestTreat": {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d3",
+      "kind": "expense",
+      "amount": 45000,
+      "currency": "INR",
+      "base_amount": 45000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "ice cream",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "food",
+      "just_me": true
+     },
+     "perPersonPerDay": 72500
+    }
+   }
+  },
+  {
+   "about": "leave out personal; set end date; very large and after-the-end entries go to review",
+   "event": {
+    "updated_at": "0000000000001:0000:t",
+    "deleted": false,
+    "id": "goa",
+    "name": "Goa",
+    "kind": "trip",
+    "start": "2026-12-10",
+    "end": "2026-12-13",
+    "budget": 2000000,
+    "currency": "INR",
+    "member_ids": [
+     "asha"
+    ],
+    "colour": "#2F3E6B",
+    "settled": false,
+    "archived": false
+   },
+   "leaveOutPersonal": true,
+   "data": {
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d1",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "dinner at the shack",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d2",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "cab",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "travel",
+      "paid_by": "asha"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d3",
+      "kind": "expense",
+      "amount": 45000,
+      "currency": "INR",
+      "base_amount": 45000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "ice cream",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "food",
+      "just_me": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "t1",
+      "kind": "transfer",
+      "amount": 500000,
+      "currency": "INR",
+      "base_amount": 500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "to wallet",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "to_account_id": "cash"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "x1",
+      "kind": "expense",
+      "amount": 10000,
+      "currency": "INR",
+      "base_amount": 10000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "other trip",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "phone",
+      "event_id": "manali"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d4",
+      "kind": "expense",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "water",
+      "date": "2026-12-12",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d5",
+      "kind": "expense",
+      "amount": 25000,
+      "currency": "INR",
+      "base_amount": 25000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "snacks",
+      "date": "2026-12-12",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "big",
+      "kind": "expense",
+      "amount": 2500000,
+      "currency": "INR",
+      "base_amount": 2500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "scooter deposit",
+      "date": "2026-12-12",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "kind": "expense",
+      "amount": 30000,
+      "currency": "INR",
+      "base_amount": 30000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "bar",
+      "date": "2026-12-20",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "merchant": "Cafe Mambo",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s1",
+      "entry_id": "d1",
+      "person_id": null,
+      "owed": 100000,
+      "paid": 300000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s2",
+      "entry_id": "d1",
+      "person_id": "asha",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s3",
+      "entry_id": "d1",
+      "person_id": "ravi",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s4",
+      "entry_id": "d2",
+      "person_id": null,
+      "owed": 45000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s5",
+      "entry_id": "d2",
+      "person_id": "asha",
+      "owed": 45000,
+      "paid": 90000
+     }
+    ],
+    "people": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "asha",
+      "name": "Asha",
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ravi",
+      "name": "Ravi",
+      "archived": false
+     }
+    ],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 1
+     }
+    ]
+   },
+   "expect": {
+    "total": 2965000,
+    "mine": 2720000,
+    "budget": 2000000,
+    "days": 4,
+    "perPerson": [
+     {
+      "id": "me",
+      "name": "You",
+      "paid": 2875000,
+      "owed": 2720000,
+      "net": 155000
+     },
+     {
+      "id": "asha",
+      "name": "Asha",
+      "paid": 90000,
+      "owed": 145000,
+      "net": -55000
+     },
+     {
+      "id": "ravi",
+      "name": "Ravi",
+      "paid": 0,
+      "owed": 100000,
+      "net": -100000
+     }
+    ],
+    "payments": [
+     {
+      "from": "ravi",
+      "to": "me",
+      "amount": 100000
+     },
+     {
+      "from": "asha",
+      "to": "me",
+      "amount": 55000
+     }
+    ],
+    "byDay": [
+     {
+      "date": "2026-12-10",
+      "total": 300000,
+      "count": 1
+     },
+     {
+      "date": "2026-12-11",
+      "total": 90000,
+      "count": 1
+     },
+     {
+      "date": "2026-12-12",
+      "total": 2545000,
+      "count": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total": 30000,
+      "count": 1
+     }
+    ],
+    "byCategory": [
+     {
+      "id": "travel",
+      "total": 2590000
+     },
+     {
+      "id": "food",
+      "total": 330000
+     },
+     {
+      "id": "",
+      "total": 45000
+     }
+    ],
+    "review": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "t1",
+      "kind": "transfer",
+      "amount": 500000,
+      "currency": "INR",
+      "base_amount": 500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "to wallet",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "to_account_id": "cash"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "big",
+      "kind": "expense",
+      "amount": 2500000,
+      "currency": "INR",
+      "base_amount": 2500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "scooter deposit",
+      "date": "2026-12-12",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "kind": "expense",
+      "amount": 30000,
+      "currency": "INR",
+      "base_amount": 30000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "bar",
+      "date": "2026-12-20",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "merchant": "Cafe Mambo",
+      "category_id": "food"
+     }
+    ],
+    "finePrint": {
+     "priciestDay": {
+      "date": "2026-12-12",
+      "total": 2545000
+     },
+     "dinners": 2,
+     "cheapestTreat": {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "kind": "expense",
+      "amount": 30000,
+      "currency": "INR",
+      "base_amount": 30000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "bar",
+      "date": "2026-12-20",
+      "tags": [],
+      "source": "phone",
+      "event_id": "goa",
+      "merchant": "Cafe Mambo",
+      "category_id": "food"
+     },
+     "perPersonPerDay": 247083
+    }
+   }
+  }
+ ]
+}

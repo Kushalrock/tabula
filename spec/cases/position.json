@@ -1,0 +1,460 @@
+{
+ "about": "position(data, today) in shared/src/position.ts and app/lib/shared/position.dart.",
+ "cases": [
+  {
+   "about": "net position, as-of is the oldest part",
+   "today": "2027-01-15",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "1799488800000:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "mf",
+      "name": "Fund",
+      "mode": "choice",
+      "amount": 300000,
+      "currency": "INR",
+      "put_in": 4000000,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc",
+      "worth": 4350000,
+      "worth_on": "2027-01-01"
+     }
+    ],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "have": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "amount": 4000000,
+      "asOf": "2027-01-15",
+      "kind": "account"
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "amount": 100000,
+      "asOf": "2027-01-15",
+      "kind": "account"
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "amount": 74000,
+      "asOf": "2027-01-15",
+      "kind": "account"
+     },
+     {
+      "id": "mf",
+      "name": "Fund",
+      "amount": 4350000,
+      "asOf": "2027-01-01",
+      "kind": "investment"
+     }
+    ],
+    "owe": [
+     {
+      "id": "axis",
+      "name": "Axis",
+      "amount": 591600,
+      "asOf": "2027-01-15",
+      "kind": "card"
+     },
+     {
+      "id": "loan",
+      "name": "Education loan",
+      "amount": 164151300,
+      "asOf": "2027-01-09",
+      "kind": "owed"
+     }
+    ],
+    "haveTotal": 8524000,
+    "oweTotal": 164742900,
+    "net": -156218900,
+    "asOf": "2027-01-01"
+   }
+  },
+  {
+   "about": "friends both ways, unknown worth uses put in and its last change",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ln",
+      "name": "Loan acct",
+      "kind": "loan",
+      "currency": "INR",
+      "opening_balance": -100,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "iv",
+      "name": "Inv acct",
+      "kind": "investment",
+      "currency": "INR",
+      "opening_balance": 100,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "od",
+      "name": "Overdraft",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": -5000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "arc",
+      "name": "Archived",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 7,
+      "archived": true,
+      "sort": 0
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i",
+      "person_id": "asha",
+      "kind": "lent",
+      "amount": 70000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i2",
+      "person_id": "ravi",
+      "kind": "borrowed",
+      "amount": 30000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     }
+    ],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "paid",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 0,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "inactive",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "car",
+      "name": "Car",
+      "kind": "open",
+      "left": 50000000,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [
+     {
+      "updated_at": "1795217400000:0001:x",
+      "deleted": false,
+      "id": "ppf",
+      "name": "PPF",
+      "mode": "choice",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 150000,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "x",
+      "name": "SIP",
+      "mode": "fixed",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 1,
+      "remind_days": 3,
+      "active": false,
+      "account_id": "hdfc"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "y",
+      "name": "SIP",
+      "mode": "fixed",
+      "amount": 500000,
+      "day": 10,
+      "currency": "USD",
+      "put_in": 1,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     }
+    ],
+    "plans": [],
+    "goals": [],
+    "people": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "asha",
+      "name": "Asha",
+      "archived": false
+     }
+    ]
+   },
+   "expect": {
+    "have": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "amount": 4000000,
+      "asOf": "2026-12-05",
+      "kind": "account"
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "amount": 100000,
+      "asOf": "2026-12-05",
+      "kind": "account"
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "amount": 74000,
+      "asOf": "2026-12-05",
+      "kind": "account"
+     },
+     {
+      "id": "ppf",
+      "name": "PPF",
+      "amount": 150000,
+      "asOf": "2026-11-20",
+      "kind": "investment"
+     },
+     {
+      "id": "asha",
+      "name": "Asha",
+      "amount": 70000,
+      "asOf": "2026-12-05",
+      "kind": "friend"
+     }
+    ],
+    "owe": [
+     {
+      "id": "axis",
+      "name": "Axis",
+      "amount": 591600,
+      "asOf": "2026-12-05",
+      "kind": "card"
+     },
+     {
+      "id": "od",
+      "name": "Overdraft",
+      "amount": 5000,
+      "asOf": "2026-12-05",
+      "kind": "account"
+     },
+     {
+      "id": "car",
+      "name": "Car",
+      "amount": 50000000,
+      "asOf": "1970-01-01",
+      "kind": "owed"
+     },
+     {
+      "id": "ravi",
+      "name": "A friend",
+      "amount": 30000,
+      "asOf": "2026-12-05",
+      "kind": "friend"
+     }
+    ],
+    "haveTotal": 4394000,
+    "oweTotal": 50626600,
+    "net": -46232600,
+    "asOf": "1970-01-01"
+   }
+  }
+ ]
+}

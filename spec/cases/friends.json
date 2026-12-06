@@ -1,0 +1,556 @@
+{
+ "about": "balances / groupNet / simplify in shared/src/friends.ts and app/lib/shared/friends.dart. expect.net = groupNet, expect.payments = simplify(net).",
+ "cases": [
+  {
+   "about": "I paid dinner for three",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s44",
+      "entry_id": "d",
+      "person_id": null,
+      "owed": 100000,
+      "paid": 300000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s45",
+      "entry_id": "d",
+      "person_id": "asha",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s46",
+      "entry_id": "d",
+      "person_id": "ravi",
+      "owed": 100000,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "balances": {
+     "asha": 100000,
+     "ravi": 100000
+    },
+    "net": {
+     "me": 200000,
+     "asha": -100000,
+     "ravi": -100000
+    },
+    "payments": [
+     {
+      "from": "asha",
+      "to": "me",
+      "amount": 100000
+     },
+     {
+      "from": "ravi",
+      "to": "me",
+      "amount": 100000
+     }
+    ]
+   }
+  },
+  {
+   "about": "friend paid, I owe; IOUs and a settlement",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "d",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "paid_by": "asha"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s48",
+      "entry_id": "d",
+      "person_id": null,
+      "owed": 150000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s49",
+      "entry_id": "d",
+      "person_id": "asha",
+      "owed": 150000,
+      "paid": 300000
+     }
+    ],
+    "ious": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i",
+      "person_id": "ravi",
+      "kind": "lent",
+      "amount": 50000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i2",
+      "person_id": "ravi",
+      "kind": "settle_received",
+      "amount": 20000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i3",
+      "person_id": "asha",
+      "kind": "settle_paid",
+      "amount": 50000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i4",
+      "person_id": "meera",
+      "kind": "forgiven",
+      "amount": 1000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i5",
+      "person_id": "meera",
+      "kind": "borrowed",
+      "amount": 1000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": ""
+     }
+    ],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "balances": {
+     "asha": -100000,
+     "ravi": 30000
+    },
+    "net": {
+     "me": -150000,
+     "asha": 150000
+    },
+    "payments": [
+     {
+      "from": "me",
+      "to": "asha",
+      "amount": 150000
+     }
+    ]
+   }
+  },
+  {
+   "about": "odd split with foreign currency and rounding halves",
+   "eventId": "goa",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "t",
+      "kind": "expense",
+      "amount": 1001,
+      "currency": "USD",
+      "base_amount": 83583,
+      "rate": "83.5",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "event_id": "goa"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "u",
+      "kind": "expense",
+      "amount": 999,
+      "currency": "INR",
+      "base_amount": 999,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "event_id": "other"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "h",
+      "kind": "expense",
+      "amount": 2,
+      "currency": "USD",
+      "base_amount": 5,
+      "rate": "2.5",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "event_id": "goa"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s53",
+      "entry_id": "h",
+      "person_id": null,
+      "owed": 1,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s54",
+      "entry_id": "h",
+      "person_id": "asha",
+      "owed": 1,
+      "paid": 2
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s55",
+      "entry_id": "t",
+      "person_id": null,
+      "owed": 333,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s56",
+      "entry_id": "t",
+      "person_id": "asha",
+      "owed": 334,
+      "paid": 1001
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s57",
+      "entry_id": "t",
+      "person_id": "ravi",
+      "owed": 334,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s58",
+      "entry_id": "u",
+      "person_id": null,
+      "owed": 333,
+      "paid": 999
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s59",
+      "entry_id": "u",
+      "person_id": "ravi",
+      "owed": 666,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "balances": {
+     "asha": -27808
+    },
+    "net": {
+     "me": -27807,
+     "asha": 55697,
+     "ravi": -27889
+    },
+    "payments": [
+     {
+      "from": "ravi",
+      "to": "asha",
+      "amount": 27889
+     },
+     {
+      "from": "me",
+      "to": "asha",
+      "amount": 27807
+     }
+    ]
+   }
+  },
+  {
+   "about": "group with equal debts settles largest first",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "a",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "b",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": true,
+      "id": "z",
+      "kind": "expense",
+      "amount": 5,
+      "currency": "INR",
+      "base_amount": 5,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s63",
+      "entry_id": "a",
+      "person_id": null,
+      "owed": 100000,
+      "paid": 400000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s64",
+      "entry_id": "a",
+      "person_id": "p1",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s65",
+      "entry_id": "a",
+      "person_id": "p2",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s66",
+      "entry_id": "a",
+      "person_id": "p3",
+      "owed": 100000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s67",
+      "entry_id": "b",
+      "person_id": "p1",
+      "owed": 50000,
+      "paid": 200000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s68",
+      "entry_id": "b",
+      "person_id": null,
+      "owed": 50000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s69",
+      "entry_id": "b",
+      "person_id": "p2",
+      "owed": 50000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s70",
+      "entry_id": "b",
+      "person_id": "p3",
+      "owed": 50000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s71",
+      "entry_id": "z",
+      "person_id": null,
+      "owed": 5,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": true,
+      "id": "s72",
+      "entry_id": "a",
+      "person_id": "p4",
+      "owed": 1,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "balances": {
+     "p1": 50000,
+     "p2": 100000,
+     "p3": 100000
+    },
+    "net": {
+     "me": 250000,
+     "p1": 50000,
+     "p2": -150000,
+     "p3": -150000
+    },
+    "payments": [
+     {
+      "from": "p2",
+      "to": "me",
+      "amount": 150000
+     },
+     {
+      "from": "p3",
+      "to": "me",
+      "amount": 100000
+     },
+     {
+      "from": "p3",
+      "to": "p1",
+      "amount": 50000
+     }
+    ]
+   }
+  }
+ ]
+}

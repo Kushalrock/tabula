@@ -1,0 +1,2457 @@
+{
+ "about": "Link and tap sync payloads (shared/src/syncpayload.ts, app/lib/shared/syncpayload.dart). codec: decode(encoded) and decode(encode(payload)) give the payload back; encoded was made by the TS copy (raw deflate), plain is base64url JSON. apply: applySync(payload, books, options) with newId = new1, new2, …; null fields left out.",
+ "codec": [
+  {
+   "about": "Goa dinner, three people, deflated",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000010:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "encoded": "XY8xb8IwEIX_SvXmS2W7lDQ3wVR16UDHiuEIRrGInSgOCBT5v1cuycItt7zvu3cTRjBGOVxaKeI91CBcwZpwduEIxsG1LQinofPgCUG8BWMbGwHh0jswJDay6c5ycxGJ4EbrI_h3gssCq3MQDF2uV1Wl8mjFeXF25IxRZl1oU6gVCAGMz05eji4EO4Ag4A9TlkoRajC-vncgjMMjBkJ__2-21EqE2DzugxH1rJwrd2BTvldZ1i9ewgmsE82EmYkf8SDkd6P4jb2J71v7Wnf-WcNqYePbzO7k6p5jrNI-7dMf",
+   "plain": "eyJ0IjoidGFidWxhLXN5bmMiLCJ2IjoxLCJraW5kIjoiYmlsbCIsImZyb20iOnsibmFtZSI6IkFzaGEiLCJ1cGkiOiJhc2hhQG9rYXhpcyJ9LCJpdGVtcyI6W3siaWQiOiJlMSIsInUiOiIxNzY0OTkwMDAwMDEwOjAwMDA6YSIsImQiOiIyMDI2LTEyLTA0IiwibiI6IkdvYSBkaW5uZXIiLCJhIjo4Mjc3MDAsImMiOiJJTlIiLCJ0ciI6IkdvYSIsInB5Ijp7Im4iOiJBc2hhIn0sInNoIjpbeyJpIjoiczEiLCJuIjoiQXNoYSIsIm8iOjI3NTkwMCwicCI6ODI3NzAwLCJmIjoxfSx7ImkiOiJzMiIsIm4iOiJTYW0iLCJlIjoic2FtQGV4YW1wbGUuY29tIiwibyI6Mjc1OTAwLCJwIjowfSx7ImkiOiJzMyIsIm4iOiJSYXZpIiwibyI6Mjc1OTAwLCJwIjowfV19XX0"
+  },
+  {
+   "about": "settlement",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "settle",
+    "from": {
+     "name": "Asha"
+    },
+    "items": [
+     {
+      "k": "i",
+      "id": "i1",
+      "u": "1764990000050:0000:a",
+      "d": "2026-12-06",
+      "n": "Settled up",
+      "a": 275900,
+      "c": "INR",
+      "ik": "settle_received",
+      "w": {
+       "n": "Sam"
+      }
+     }
+    ]
+   },
+   "encoded": "NY7BCoJAGIRfJb7zL6xSiv-tY5cOdYyITTdaTAtdixDfPVZoLnOZ-WYmAkqw1_Fhk-HbVQhvNBUa39Uogwvh4RBu_bNFJzrbOpTtcLfMgg-uHdDTRIPiEXys-RRhREmLfF2WJmpjNJpahJjJTJYnaZaYHKFDOS5b9Wp8IVg0KzalMUKFstsfIrv5X3KX3lXOv12N8FmORYJtmefz_AM",
+   "plain": "eyJ0IjoidGFidWxhLXN5bmMiLCJ2IjoxLCJraW5kIjoic2V0dGxlIiwiZnJvbSI6eyJuYW1lIjoiQXNoYSJ9LCJpdGVtcyI6W3siayI6ImkiLCJpZCI6ImkxIiwidSI6IjE3NjQ5OTAwMDAwNTA6MDAwMDphIiwiZCI6IjIwMjYtMTItMDYiLCJuIjoiU2V0dGxlZCB1cCIsImEiOjI3NTkwMCwiYyI6IklOUiIsImlrIjoic2V0dGxlX3JlY2VpdmVkIiwidyI6eyJuIjoiU2FtIn19XX0"
+  },
+  {
+   "about": "trip of two bills with emails and unicode",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "trip",
+    "from": {
+     "name": "Ásha ✈",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e3",
+      "u": "1764990000060:0000:a",
+      "d": "2026-12-06",
+      "n": "Lunch",
+      "a": 90000,
+      "c": "USD",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s6",
+        "n": "Asha",
+        "o": 30000,
+        "p": 90000,
+        "f": 1
+       },
+       {
+        "i": "s7",
+        "n": "Sam",
+        "o": 30000,
+        "p": 0
+       },
+       {
+        "i": "s8",
+        "n": "Meera",
+        "o": 30000,
+        "p": 0
+       }
+      ],
+      "tr": "Goa ✈"
+     },
+     {
+      "id": "e2",
+      "u": "1764990000040:0000:a",
+      "d": "2026-12-05",
+      "n": "Cab",
+      "a": 120000,
+      "c": "INR",
+      "py": {
+       "n": "Me",
+       "e": "me@example.com"
+      },
+      "sh": [
+       {
+        "i": "s4",
+        "n": "Asha",
+        "e": "asha@example.com",
+        "o": 60000,
+        "p": 0,
+        "f": 1
+       },
+       {
+        "i": "s5",
+        "n": "Me",
+        "e": "me@example.com",
+        "o": 60000,
+        "p": 120000
+       }
+      ]
+     }
+    ]
+   },
+   "encoded": "dVHNSsNAEH4V-c4T2aQ1tXOqKIhgPVg8SQ_TuCWh3SRkU2kpOXjzIXwb38QnkU2y0Aa6lz3M9zPfN0fUYNSy2m0lsIc8AeETHBI2Wf7hRlVWgrCuCgM-Ihejwfj9sqlc_f18g7ArMzDEpjIrNrLPLBpCVmtjwe9HZE5FjxwQjHASj6dT5V6s2H0sIDhMpKI4CKNAxSDkYDzv8iQFQcAtg5CA8bZ4AKE8tNuAcWdTcY427ezAsF6hnREK8KgTKL0U1uCwoR4_6fELMUO48iB724PmWldDVVbNklBXYDwWXTEtr80eDbMrNb6U_aY3uZdVlzyMfHTG08vrWfS5BsGdw-iZ3ospt_o6KcywjfF5G9pf65TSxol9HB4W5Ne65Digd0s3y2bZ_AM",
+   "plain": "eyJ0IjoidGFidWxhLXN5bmMiLCJ2IjoxLCJraW5kIjoidHJpcCIsImZyb20iOnsibmFtZSI6IsOBc2hhIOKciCIsInVwaSI6ImFzaGFAb2theGlzIn0sIml0ZW1zIjpbeyJpZCI6ImUzIiwidSI6IjE3NjQ5OTAwMDAwNjA6MDAwMDphIiwiZCI6IjIwMjYtMTItMDYiLCJuIjoiTHVuY2giLCJhIjo5MDAwMCwiYyI6IlVTRCIsInB5Ijp7Im4iOiJBc2hhIn0sInNoIjpbeyJpIjoiczYiLCJuIjoiQXNoYSIsIm8iOjMwMDAwLCJwIjo5MDAwMCwiZiI6MX0seyJpIjoiczciLCJuIjoiU2FtIiwibyI6MzAwMDAsInAiOjB9LHsiaSI6InM4IiwibiI6Ik1lZXJhIiwibyI6MzAwMDAsInAiOjB9XSwidHIiOiJHb2Eg4pyIIn0seyJpZCI6ImUyIiwidSI6IjE3NjQ5OTAwMDAwNDA6MDAwMDphIiwiZCI6IjIwMjYtMTItMDUiLCJuIjoiQ2FiIiwiYSI6MTIwMDAwLCJjIjoiSU5SIiwicHkiOnsibiI6Ik1lIiwiZSI6Im1lQGV4YW1wbGUuY29tIn0sInNoIjpbeyJpIjoiczQiLCJuIjoiQXNoYSIsImUiOiJhc2hhQGV4YW1wbGUuY29tIiwibyI6NjAwMDAsInAiOjAsImYiOjF9LHsiaSI6InM1IiwibiI6Ik1lIiwiZSI6Im1lQGV4YW1wbGUuY29tIiwibyI6NjAwMDAsInAiOjEyMDAwMH1dfV19"
+  }
+ ],
+ "links": [
+  {
+   "text": "Goa dinner https://tabula.agrsam.site/s#abc-_09 tap to add",
+   "payload": "abc-_09"
+  },
+  {
+   "text": "tabula://s#XYZ",
+   "payload": "XYZ"
+  },
+  {
+   "text": "http://10.0.2.2:8788/s/#Q1",
+   "payload": "Q1"
+  },
+  {
+   "text": "https://example.com/other#abc",
+   "payload": null
+  }
+ ],
+ "build": [
+  {
+   "about": "my split entry as an item: my share is the sender's, friends by name and email, biggest payer, trip",
+   "entry": {
+    "id": "e9",
+    "updated_at": "1764990000065:0000:x",
+    "deleted": false,
+    "kind": "expense",
+    "amount": 20000,
+    "currency": "INR",
+    "base_amount": 20000,
+    "rate": "1",
+    "account_id": "hdfc",
+    "category_id": "food",
+    "note": "Snacks",
+    "date": "2026-12-06",
+    "tags": [],
+    "source": "keypad"
+   },
+   "shares": [
+    {
+     "id": "s90",
+     "updated_at": "1764990000065:0000:x",
+     "deleted": false,
+     "entry_id": "e9",
+     "person_id": "p_sam",
+     "owed": 10000,
+     "paid": 0
+    },
+    {
+     "id": "s91",
+     "updated_at": "1764990000065:0000:x",
+     "deleted": false,
+     "entry_id": "e9",
+     "person_id": null,
+     "owed": 10000,
+     "paid": 20000
+    },
+    {
+     "id": "s99",
+     "updated_at": "1764990000068:0000:x",
+     "deleted": true,
+     "entry_id": "e9",
+     "person_id": "p_sam",
+     "owed": 1,
+     "paid": 0
+    }
+   ],
+   "people": [
+    {
+     "id": "p_sam",
+     "updated_at": "1764990000001:0000:b",
+     "deleted": false,
+     "name": "Sam",
+     "email": null,
+     "upi_id": null,
+     "archived": false
+    }
+   ],
+   "me": {
+    "name": "Asha",
+    "email": "asha@example.com"
+   },
+   "tripName": "Goa",
+   "expect": {
+    "id": "e9",
+    "u": "1764990000068:0000:x",
+    "d": "2026-12-06",
+    "n": "Snacks",
+    "a": 20000,
+    "c": "INR",
+    "sh": [
+     {
+      "i": "s90",
+      "n": "Sam",
+      "o": 10000,
+      "p": 0
+     },
+     {
+      "i": "s91",
+      "n": "Asha",
+      "e": "asha@example.com",
+      "o": 10000,
+      "p": 20000,
+      "f": 1
+     }
+    ],
+    "py": {
+     "n": "Asha",
+     "e": "asha@example.com"
+    },
+    "tr": "Goa"
+   }
+  },
+  {
+   "about": "deleted entry carries x; no payer when nobody paid",
+   "entry": {
+    "id": "e9",
+    "updated_at": "1764990000065:0000:x",
+    "deleted": true,
+    "kind": "expense",
+    "amount": 20000,
+    "currency": "INR",
+    "base_amount": 20000,
+    "rate": "1",
+    "account_id": "hdfc",
+    "category_id": "food",
+    "note": "Snacks",
+    "date": "2026-12-06",
+    "tags": [],
+    "source": "keypad",
+    "merchant": "Chai point"
+   },
+   "shares": [
+    {
+     "id": "s90",
+     "updated_at": "1764990000065:0000:x",
+     "deleted": false,
+     "entry_id": "e9",
+     "person_id": "p_sam",
+     "owed": 10000,
+     "paid": 0
+    },
+    {
+     "id": "s91",
+     "updated_at": "1764990000065:0000:x",
+     "deleted": false,
+     "entry_id": "e9",
+     "person_id": null,
+     "owed": 10000,
+     "paid": 0
+    }
+   ],
+   "people": [],
+   "me": {},
+   "tripName": null,
+   "expect": {
+    "id": "e9",
+    "u": "1764990000065:0000:x",
+    "d": "2026-12-06",
+    "n": "Chai point",
+    "a": 20000,
+    "c": "INR",
+    "sh": [
+     {
+      "i": "s90",
+      "n": "Friend",
+      "o": 10000,
+      "p": 0
+     },
+     {
+      "i": "s91",
+      "n": "Me",
+      "o": 10000,
+      "p": 0,
+      "f": 1
+     }
+    ],
+    "x": 1
+   }
+  }
+ ],
+ "iouBuild": [
+  {
+   "about": "settlement as an item",
+   "iou": {
+    "id": "i7",
+    "updated_at": "1764990000080:0000:x",
+    "deleted": false,
+    "person_id": "p_asha",
+    "kind": "settle_paid",
+    "amount": 5000,
+    "currency": "INR",
+    "date": "2026-12-06",
+    "note": "Settled up",
+    "account_id": null,
+    "event_id": null
+   },
+   "person": {
+    "id": "p_asha",
+    "updated_at": "1764990000001:0000:b",
+    "deleted": false,
+    "name": "Asha",
+    "email": "asha@example.com",
+    "upi_id": "asha@okaxis",
+    "archived": false
+   },
+   "tripName": "Goa",
+   "expect": {
+    "k": "i",
+    "id": "i7",
+    "u": "1764990000080:0000:x",
+    "d": "2026-12-06",
+    "n": "Settled up",
+    "a": 5000,
+    "c": "INR",
+    "ik": "settle_paid",
+    "w": {
+     "n": "Asha",
+     "e": "asha@example.com"
+    },
+    "tr": "Goa"
+   }
+  }
+ ],
+ "apply": [
+  {
+   "about": "new bill from an unknown friend: friends and trip made, Asha paid so I owe my share",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000010:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [
+     {
+      "entity": "person",
+      "record": {
+       "id": "new1",
+       "name": "Asha",
+       "upi_id": "asha@okaxis",
+       "archived": false
+      }
+     },
+     {
+      "entity": "person",
+      "record": {
+       "id": "new2",
+       "name": "Ravi",
+       "archived": false
+      }
+     },
+     {
+      "entity": "event",
+      "record": {
+       "id": "new3",
+       "name": "Goa",
+       "kind": "trip",
+       "start": "2026-12-04",
+       "currency": "INR",
+       "member_ids": [
+        "new1",
+        "new2"
+       ],
+       "colour": "#2F3E6B",
+       "settled": false,
+       "archived": false
+      }
+     }
+    ],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e1",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "amount": 827700,
+       "currency": "INR",
+       "base_amount": 827700,
+       "rate": "1",
+       "account_id": "cash",
+       "note": "Goa dinner",
+       "date": "2026-12-04",
+       "event_id": "new3",
+       "just_me": false,
+       "paid_by": "new1"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s1",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "new1",
+       "owed": 275900,
+       "paid": 827700
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s2",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "owed": 275900,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s3",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "new2",
+       "owed": 275900,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "new",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "perspective flip: I paid the whole bill, the sender is a known friend found by email, me found by email",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "email": "asha@example.com"
+    },
+    "items": [
+     {
+      "id": "e2",
+      "u": "1764990000040:0000:a",
+      "d": "2026-12-05",
+      "n": "Cab",
+      "a": 120000,
+      "c": "INR",
+      "py": {
+       "n": "Me",
+       "e": "me@example.com"
+      },
+      "sh": [
+       {
+        "i": "s4",
+        "n": "Asha",
+        "e": "asha@example.com",
+        "o": 60000,
+        "p": 0,
+        "f": 1
+       },
+       {
+        "i": "s5",
+        "n": "Me",
+        "e": "me@example.com",
+        "o": 60000,
+        "p": 120000
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "p_asha",
+      "updated_at": "1764990000001:0000:b",
+      "deleted": false,
+      "name": "Asha",
+      "email": "asha@example.com",
+      "archived": false
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "email": "me@example.com"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e2",
+       "updated_at": "1764990000040:0000:a",
+       "deleted": false,
+       "amount": 120000,
+       "currency": "INR",
+       "base_amount": 120000,
+       "rate": "1",
+       "account_id": "cash",
+       "note": "Cab",
+       "date": "2026-12-05"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s4",
+       "updated_at": "1764990000040:0000:a",
+       "deleted": false,
+       "entry_id": "m_e2",
+       "person_id": "p_asha",
+       "owed": 60000,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s5",
+       "updated_at": "1764990000040:0000:a",
+       "deleted": false,
+       "entry_id": "m_e2",
+       "owed": 60000,
+       "paid": 120000
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e2",
+      "status": "new",
+      "note": "Cab",
+      "amount": 120000,
+      "currency": "INR",
+      "net": 60000
+     }
+    ]
+   }
+  },
+  {
+   "about": "duplicate arrival (same updated_at): nothing changes",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000010:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "new1",
+      "name": "Asha",
+      "upi_id": "asha@okaxis",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     },
+     {
+      "id": "new2",
+      "name": "Ravi",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "entries": [
+     {
+      "kind": "expense",
+      "tags": [],
+      "source": "import",
+      "id": "m_e1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "amount": 827700,
+      "currency": "INR",
+      "base_amount": 827700,
+      "rate": "1",
+      "account_id": "cash",
+      "note": "Goa dinner",
+      "date": "2026-12-04",
+      "event_id": "new3",
+      "just_me": false,
+      "paid_by": "new1"
+     }
+    ],
+    "shares": [
+     {
+      "id": "m_s1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new1",
+      "owed": 275900,
+      "paid": 827700
+     },
+     {
+      "id": "m_s2",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "owed": 275900,
+      "paid": 0
+     },
+     {
+      "id": "m_s3",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new2",
+      "owed": 275900,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "events": [
+     {
+      "id": "new3",
+      "name": "Goa",
+      "kind": "trip",
+      "start": "2026-12-04",
+      "currency": "INR",
+      "member_ids": [
+       "new1",
+       "new2"
+      ],
+      "colour": "#2F3E6B",
+      "settled": false,
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "same",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "newer edit wins: amount and note change, the dropped share becomes a tombstone, my account kept",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000020:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner (no Ravi)",
+      "a": 551800,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 551800,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "new1",
+      "name": "Asha",
+      "upi_id": "asha@okaxis",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     },
+     {
+      "id": "new2",
+      "name": "Ravi",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "entries": [
+     {
+      "kind": "expense",
+      "tags": [],
+      "source": "import",
+      "id": "m_e1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "amount": 827700,
+      "currency": "INR",
+      "base_amount": 827700,
+      "rate": "1",
+      "account_id": "cash",
+      "note": "Goa dinner",
+      "date": "2026-12-04",
+      "event_id": "new3",
+      "just_me": false,
+      "paid_by": "new1"
+     }
+    ],
+    "shares": [
+     {
+      "id": "m_s1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new1",
+      "owed": 275900,
+      "paid": 827700
+     },
+     {
+      "id": "m_s2",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "owed": 275900,
+      "paid": 0
+     },
+     {
+      "id": "m_s3",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new2",
+      "owed": 275900,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "events": [
+     {
+      "id": "new3",
+      "name": "Goa",
+      "kind": "trip",
+      "start": "2026-12-04",
+      "currency": "INR",
+      "member_ids": [
+       "new1",
+       "new2"
+      ],
+      "colour": "#2F3E6B",
+      "settled": false,
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e1",
+       "updated_at": "1764990000020:0000:a",
+       "deleted": false,
+       "amount": 551800,
+       "currency": "INR",
+       "base_amount": 551800,
+       "rate": "1",
+       "account_id": "cash",
+       "note": "Goa dinner (no Ravi)",
+       "date": "2026-12-04",
+       "event_id": "new3",
+       "just_me": false,
+       "paid_by": "new1"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s1",
+       "updated_at": "1764990000020:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "new1",
+       "owed": 275900,
+       "paid": 551800
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s2",
+       "updated_at": "1764990000020:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "owed": 275900,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s3",
+       "updated_at": "1764990000020:0000:a",
+       "deleted": true,
+       "entry_id": "m_e1",
+       "person_id": "new2",
+       "owed": 275900,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "update",
+      "note": "Goa dinner (no Ravi)",
+      "amount": 551800,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "older copy never overwrites a newer one",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000010:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "new1",
+      "name": "Asha",
+      "upi_id": "asha@okaxis",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     },
+     {
+      "id": "new2",
+      "name": "Ravi",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "entries": [
+     {
+      "kind": "expense",
+      "tags": [],
+      "source": "import",
+      "id": "m_e1",
+      "updated_at": "1764990000025:0000:r",
+      "deleted": false,
+      "amount": 827700,
+      "currency": "INR",
+      "base_amount": 827700,
+      "rate": "1",
+      "account_id": "cash",
+      "note": "Goa dinner",
+      "date": "2026-12-04",
+      "event_id": "new3",
+      "just_me": false,
+      "paid_by": "new1"
+     }
+    ],
+    "shares": [
+     {
+      "id": "m_s1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new1",
+      "owed": 275900,
+      "paid": 827700
+     },
+     {
+      "id": "m_s2",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "owed": 275900,
+      "paid": 0
+     },
+     {
+      "id": "m_s3",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new2",
+      "owed": 275900,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "events": [
+     {
+      "id": "new3",
+      "name": "Goa",
+      "kind": "trip",
+      "start": "2026-12-04",
+      "currency": "INR",
+      "member_ids": [
+       "new1",
+       "new2"
+      ],
+      "colour": "#2F3E6B",
+      "settled": false,
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "older",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "delete arrives as a tombstone for the bill and its shares",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "delete",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000030:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ],
+      "x": 1
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "new1",
+      "name": "Asha",
+      "upi_id": "asha@okaxis",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     },
+     {
+      "id": "new2",
+      "name": "Ravi",
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "entries": [
+     {
+      "kind": "expense",
+      "tags": [],
+      "source": "import",
+      "id": "m_e1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "amount": 827700,
+      "currency": "INR",
+      "base_amount": 827700,
+      "rate": "1",
+      "account_id": "cash",
+      "note": "Goa dinner",
+      "date": "2026-12-04",
+      "event_id": "new3",
+      "just_me": false,
+      "paid_by": "new1"
+     }
+    ],
+    "shares": [
+     {
+      "id": "m_s1",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new1",
+      "owed": 275900,
+      "paid": 827700
+     },
+     {
+      "id": "m_s2",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "owed": 275900,
+      "paid": 0
+     },
+     {
+      "id": "m_s3",
+      "updated_at": "1764990000010:0000:a",
+      "deleted": false,
+      "entry_id": "m_e1",
+      "person_id": "new2",
+      "owed": 275900,
+      "paid": 0
+     }
+    ],
+    "ious": [],
+    "events": [
+     {
+      "id": "new3",
+      "name": "Goa",
+      "kind": "trip",
+      "start": "2026-12-04",
+      "currency": "INR",
+      "member_ids": [
+       "new1",
+       "new2"
+      ],
+      "colour": "#2F3E6B",
+      "settled": false,
+      "archived": false,
+      "updated_at": "1764990000011:0000:r",
+      "deleted": false
+     }
+    ],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e1",
+       "updated_at": "1764990000030:0000:a",
+       "deleted": true,
+       "amount": 827700,
+       "currency": "INR",
+       "base_amount": 827700,
+       "rate": "1",
+       "account_id": "cash",
+       "note": "Goa dinner",
+       "date": "2026-12-04",
+       "event_id": "new3",
+       "just_me": false,
+       "paid_by": "new1"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s1",
+       "updated_at": "1764990000030:0000:a",
+       "deleted": true,
+       "entry_id": "m_e1",
+       "person_id": "new1",
+       "owed": 275900,
+       "paid": 827700
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s2",
+       "updated_at": "1764990000030:0000:a",
+       "deleted": true,
+       "entry_id": "m_e1",
+       "owed": 275900,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s3",
+       "updated_at": "1764990000030:0000:a",
+       "deleted": true,
+       "entry_id": "m_e1",
+       "person_id": "new2",
+       "owed": 275900,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "update",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "delete of a bill I never had: nothing to do",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "delete",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000030:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ],
+      "x": 1
+     }
+    ]
+   },
+   "books": {
+    "people": [],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "skip",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "settlement: Asha received, so I paid (m_ id, kind flipped)",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "settle",
+    "from": {
+     "name": "Asha"
+    },
+    "items": [
+     {
+      "k": "i",
+      "id": "i1",
+      "u": "1764990000050:0000:a",
+      "d": "2026-12-06",
+      "n": "Settled up",
+      "a": 275900,
+      "c": "INR",
+      "ik": "settle_received",
+      "w": {
+       "n": "Sam"
+      }
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "p_asha",
+      "updated_at": "1764990000001:0000:b",
+      "deleted": false,
+      "name": "Asha",
+      "email": "asha@example.com",
+      "archived": false
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {}
+   },
+   "expect": {
+    "local": [],
+    "merge": [
+     {
+      "entity": "iou",
+      "record": {
+       "id": "m_i1",
+       "updated_at": "1764990000050:0000:a",
+       "deleted": false,
+       "person_id": "p_asha",
+       "kind": "settle_paid",
+       "amount": 275900,
+       "currency": "INR",
+       "date": "2026-12-06",
+       "note": "Settled up"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_i1",
+      "status": "new",
+      "note": "Settled up",
+      "amount": 275900,
+      "currency": "INR",
+      "net": 275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "trip: a settlement between the sender and someone else is not mine to record",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "trip",
+    "from": {
+     "name": "Asha"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000010:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     },
+     {
+      "k": "i",
+      "id": "i1",
+      "u": "1764990000050:0000:a",
+      "d": "2026-12-06",
+      "n": "Settled up",
+      "a": 275900,
+      "c": "INR",
+      "ik": "settle_received",
+      "w": {
+       "n": "Ravi"
+      }
+     }
+    ]
+   },
+   "books": {
+    "people": [],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [
+     {
+      "entity": "person",
+      "record": {
+       "id": "new1",
+       "name": "Asha",
+       "archived": false
+      }
+     },
+     {
+      "entity": "person",
+      "record": {
+       "id": "new2",
+       "name": "Ravi",
+       "archived": false
+      }
+     },
+     {
+      "entity": "event",
+      "record": {
+       "id": "new3",
+       "name": "Goa",
+       "kind": "trip",
+       "start": "2026-12-04",
+       "currency": "INR",
+       "member_ids": [
+        "new1",
+        "new2"
+       ],
+       "colour": "#2F3E6B",
+       "settled": false,
+       "archived": false
+      }
+     }
+    ],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e1",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "amount": 827700,
+       "currency": "INR",
+       "base_amount": 827700,
+       "rate": "1",
+       "account_id": "cash",
+       "note": "Goa dinner",
+       "date": "2026-12-04",
+       "event_id": "new3",
+       "just_me": false,
+       "paid_by": "new1"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s1",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "new1",
+       "owed": 275900,
+       "paid": 827700
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s2",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "owed": 275900,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s3",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "new2",
+       "owed": 275900,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "new",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     },
+     {
+      "id": "m_i1",
+      "status": "skip",
+      "note": "Settled up",
+      "amount": 275900,
+      "currency": "INR",
+      "net": 275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "unclear which participant is me: ask, change nothing",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha"
+    },
+    "items": [
+     {
+      "id": "e3",
+      "u": "1764990000060:0000:a",
+      "d": "2026-12-06",
+      "n": "Lunch",
+      "a": 90000,
+      "c": "USD",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s6",
+        "n": "Asha",
+        "o": 30000,
+        "p": 90000,
+        "f": 1
+       },
+       {
+        "i": "s7",
+        "n": "Sam",
+        "o": 30000,
+        "p": 0
+       },
+       {
+        "i": "s8",
+        "n": "Meera",
+        "o": 30000,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {}
+   },
+   "expect": {
+    "local": [],
+    "merge": [],
+    "items": [],
+    "needMe": [
+     "Sam",
+     "Meera"
+    ]
+   }
+  },
+  {
+   "about": "after asking: me picked by name; foreign currency waits for a rate",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha"
+    },
+    "items": [
+     {
+      "id": "e3",
+      "u": "1764990000060:0000:a",
+      "d": "2026-12-06",
+      "n": "Lunch",
+      "a": 90000,
+      "c": "USD",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s6",
+        "n": "Asha",
+        "o": 30000,
+        "p": 90000,
+        "f": 1
+       },
+       {
+        "i": "s7",
+        "n": "Sam",
+        "o": 30000,
+        "p": 0
+       },
+       {
+        "i": "s8",
+        "n": "Meera",
+        "o": 30000,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {},
+    "meName": "Meera"
+   },
+   "expect": {
+    "local": [
+     {
+      "entity": "person",
+      "record": {
+       "id": "new1",
+       "name": "Asha",
+       "archived": false
+      }
+     },
+     {
+      "entity": "person",
+      "record": {
+       "id": "new2",
+       "name": "Sam",
+       "archived": false
+      }
+     }
+    ],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e3",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "amount": 90000,
+       "currency": "USD",
+       "base_amount": 0,
+       "rate": "0",
+       "account_id": "cash",
+       "note": "Lunch",
+       "date": "2026-12-06",
+       "paid_by": "new1"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s6",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "entry_id": "m_e3",
+       "person_id": "new1",
+       "owed": 30000,
+       "paid": 90000
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s7",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "entry_id": "m_e3",
+       "person_id": "new2",
+       "owed": 30000,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s8",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "entry_id": "m_e3",
+       "owed": 30000,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e3",
+      "status": "new",
+      "note": "Lunch",
+      "amount": 90000,
+      "currency": "USD",
+      "net": -30000
+     }
+    ]
+   }
+  },
+  {
+   "about": "one known friend, one stranger: the stranger is me",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha"
+    },
+    "items": [
+     {
+      "id": "e3",
+      "u": "1764990000060:0000:a",
+      "d": "2026-12-06",
+      "n": "Lunch",
+      "a": 90000,
+      "c": "USD",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s6",
+        "n": "Asha",
+        "o": 30000,
+        "p": 90000,
+        "f": 1
+       },
+       {
+        "i": "s7",
+        "n": "Sam",
+        "o": 30000,
+        "p": 0
+       },
+       {
+        "i": "s8",
+        "n": "Meera",
+        "o": 30000,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "p_ravi",
+      "updated_at": "1764990000001:0000:b",
+      "deleted": false,
+      "name": "Meera",
+      "archived": false
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {}
+   },
+   "expect": {
+    "local": [
+     {
+      "entity": "person",
+      "record": {
+       "id": "new1",
+       "name": "Asha",
+       "archived": false
+      }
+     }
+    ],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e3",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "amount": 90000,
+       "currency": "USD",
+       "base_amount": 0,
+       "rate": "0",
+       "account_id": "cash",
+       "note": "Lunch",
+       "date": "2026-12-06",
+       "paid_by": "new1"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s6",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "entry_id": "m_e3",
+       "person_id": "new1",
+       "owed": 30000,
+       "paid": 90000
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s7",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "entry_id": "m_e3",
+       "owed": 30000,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s8",
+       "updated_at": "1764990000060:0000:a",
+       "deleted": false,
+       "entry_id": "m_e3",
+       "person_id": "p_ravi",
+       "owed": 30000,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e3",
+      "status": "new",
+      "note": "Lunch",
+      "amount": 90000,
+      "currency": "USD",
+      "net": -30000
+     }
+    ]
+   }
+  },
+  {
+   "about": "server mirror IOU for the same bill is retired: one record across routes",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Asha",
+     "upi": "asha@okaxis"
+    },
+    "items": [
+     {
+      "id": "e1",
+      "u": "1764990000010:0000:a",
+      "d": "2026-12-04",
+      "n": "Goa dinner",
+      "a": 827700,
+      "c": "INR",
+      "tr": "Goa",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "s1",
+        "n": "Asha",
+        "o": 275900,
+        "p": 827700,
+        "f": 1
+       },
+       {
+        "i": "s2",
+        "n": "Sam",
+        "e": "sam@example.com",
+        "o": 275900,
+        "p": 0
+       },
+       {
+        "i": "s3",
+        "n": "Ravi",
+        "o": 275900,
+        "p": 0
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "p_asha",
+      "updated_at": "1764990000001:0000:b",
+      "deleted": false,
+      "name": "Asha",
+      "email": "asha@example.com",
+      "archived": false
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [
+     {
+      "id": "m_s2",
+      "updated_at": "1764990000015:0000:server",
+      "deleted": false,
+      "person_id": "p_asha",
+      "kind": "borrowed",
+      "amount": 275900,
+      "currency": "INR",
+      "date": "2026-12-04",
+      "note": "Goa dinner · shared by asha"
+     }
+    ],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Sam"
+    }
+   },
+   "expect": {
+    "local": [
+     {
+      "entity": "person",
+      "record": {
+       "id": "p_asha",
+       "updated_at": "1764990000001:0000:b",
+       "deleted": false,
+       "name": "Asha",
+       "email": "asha@example.com",
+       "upi_id": "asha@okaxis",
+       "archived": false
+      }
+     },
+     {
+      "entity": "person",
+      "record": {
+       "id": "new1",
+       "name": "Ravi",
+       "archived": false
+      }
+     },
+     {
+      "entity": "event",
+      "record": {
+       "id": "new2",
+       "name": "Goa",
+       "kind": "trip",
+       "start": "2026-12-04",
+       "currency": "INR",
+       "member_ids": [
+        "p_asha",
+        "new1"
+       ],
+       "colour": "#2F3E6B",
+       "settled": false,
+       "archived": false
+      }
+     },
+     {
+      "entity": "iou",
+      "record": {
+       "id": "m_s2",
+       "updated_at": "1764990000015:0000:server",
+       "deleted": true,
+       "person_id": "p_asha",
+       "kind": "borrowed",
+       "amount": 275900,
+       "currency": "INR",
+       "date": "2026-12-04",
+       "note": "Goa dinner · shared by asha"
+      }
+     }
+    ],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "tags": [],
+       "source": "import",
+       "id": "m_e1",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "amount": 827700,
+       "currency": "INR",
+       "base_amount": 827700,
+       "rate": "1",
+       "account_id": "cash",
+       "note": "Goa dinner",
+       "date": "2026-12-04",
+       "event_id": "new2",
+       "just_me": false,
+       "paid_by": "p_asha"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s1",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "p_asha",
+       "owed": 275900,
+       "paid": 827700
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s2",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "owed": 275900,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "m_s3",
+       "updated_at": "1764990000010:0000:a",
+       "deleted": false,
+       "entry_id": "m_e1",
+       "person_id": "new1",
+       "owed": 275900,
+       "paid": 0
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "m_e1",
+      "status": "new",
+      "note": "Goa dinner",
+      "amount": 827700,
+      "currency": "INR",
+      "net": -275900
+     }
+    ]
+   }
+  },
+  {
+   "about": "an update comes back to the phone that made it: ids lose m_, newer wins over the original",
+   "payload": {
+    "t": "tabula-sync",
+    "v": 1,
+    "kind": "bill",
+    "from": {
+     "name": "Sam"
+    },
+    "items": [
+     {
+      "id": "m_e9",
+      "u": "1764990000070:0000:a",
+      "d": "2026-12-06",
+      "n": "Snacks",
+      "a": 30000,
+      "c": "INR",
+      "py": {
+       "n": "Asha"
+      },
+      "sh": [
+       {
+        "i": "m_s90",
+        "n": "Sam",
+        "o": 15000,
+        "p": 0,
+        "f": 1
+       },
+       {
+        "i": "m_s91",
+        "n": "Asha",
+        "o": 15000,
+        "p": 30000
+       }
+      ]
+     }
+    ]
+   },
+   "books": {
+    "people": [
+     {
+      "id": "p_sam",
+      "updated_at": "1764990000001:0000:b",
+      "deleted": false,
+      "name": "Sam",
+      "archived": false
+     }
+    ],
+    "entries": [
+     {
+      "id": "e9",
+      "updated_at": "1764990000065:0000:x",
+      "deleted": false,
+      "kind": "expense",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "category_id": "food",
+      "note": "Snacks",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "keypad"
+     }
+    ],
+    "shares": [
+     {
+      "id": "s90",
+      "updated_at": "1764990000065:0000:x",
+      "deleted": false,
+      "entry_id": "e9",
+      "person_id": "p_sam",
+      "owed": 10000,
+      "paid": 0
+     },
+     {
+      "id": "s91",
+      "updated_at": "1764990000065:0000:x",
+      "deleted": false,
+      "entry_id": "e9",
+      "owed": 10000,
+      "paid": 20000
+     }
+    ],
+    "ious": [],
+    "events": [],
+    "baseCurrency": "INR",
+    "accountId": "cash"
+   },
+   "options": {
+    "me": {
+     "name": "Asha"
+    }
+   },
+   "expect": {
+    "local": [],
+    "merge": [
+     {
+      "entity": "entry",
+      "record": {
+       "kind": "expense",
+       "category_id": "food",
+       "tags": [],
+       "source": "keypad",
+       "id": "e9",
+       "updated_at": "1764990000070:0000:a",
+       "deleted": false,
+       "amount": 30000,
+       "currency": "INR",
+       "base_amount": 30000,
+       "rate": "1",
+       "account_id": "hdfc",
+       "note": "Snacks",
+       "date": "2026-12-06"
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "s90",
+       "updated_at": "1764990000070:0000:a",
+       "deleted": false,
+       "entry_id": "e9",
+       "person_id": "p_sam",
+       "owed": 15000,
+       "paid": 0
+      }
+     },
+     {
+      "entity": "share",
+      "record": {
+       "id": "s91",
+       "updated_at": "1764990000070:0000:a",
+       "deleted": false,
+       "entry_id": "e9",
+       "owed": 15000,
+       "paid": 30000
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "e9",
+      "status": "update",
+      "note": "Snacks",
+      "amount": 30000,
+      "currency": "INR",
+      "net": 15000
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tap to sync: Tabula's own AID (F0 "TABULA"), served by SyncCardService while sending. -->
+<host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/nfc_sync_label"
+    android:requireDeviceUnlock="false">
+    <aid-group android:description="@string/nfc_sync_label" android:category="other">
+        <aid-filter android:name="F0544142554C41" />
+    </aid-group>
+</host-apdu-service>

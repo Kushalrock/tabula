@@ -1,0 +1,29 @@
+{
+  "id": "axis",
+  "name": "Axis Bank",
+  "about": "Starter patterns written from public alert formats; refine with real messages.",
+  "email_senders": ["alerts@axisbank.com", "cc.alerts@axisbank.com"],
+  "sms_senders": ["AXISBK", "AXISBN"],
+  "app_packages": ["com.axis.mobile"],
+  "ignore": [],
+  "patterns": [
+    {
+      "direction": "expense",
+      "regex": "(?:INR|Rs\\.?)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) (?:has been )?debited from A/c no\\. XX(?<last4>\\d{4}) .*?(?:UPI/[^/]+/[^/]+/|towards )(?<merchant>[A-Za-z][^/.]+)"
+    },
+    {
+      "direction": "expense",
+      "regex": "Transaction Amount:\\s*INR (?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?).*?Merchant Name:\\s*(?<merchant>[^\\n]+?)\\s+Axis Bank Credit Card No\\.?\\s*XX(?<last4>\\d{4})"
+    }
+  ],
+  "samples": [
+    {
+      "text": "INR 450.00 debited from A/c no. XX3456 on 02-12-2026 at 20:15:33 IST. UPI/P2M/433612345678/SWIGGY",
+      "expect": { "direction": "expense", "amount": 45000, "last4": "3456", "merchant": "SWIGGY", "rule": "axis" }
+    },
+    {
+      "text": "Transaction Amount: INR 1,240.00 Merchant Name: BRITTOS Axis Bank Credit Card No. XX4417 Date & Time: 02-12-2026",
+      "expect": { "direction": "expense", "amount": 124000, "last4": "4417", "merchant": "BRITTOS", "rule": "axis" }
+    }
+  ]
+}

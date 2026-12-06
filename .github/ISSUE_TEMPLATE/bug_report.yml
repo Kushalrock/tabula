@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Tabula doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste real financial data**: no real SMS, account numbers, balances or names.
+        Replace them with made-up ones. Security problems go to the Security tab ("Report a vulnerability"), not here.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      options:
+        - Android app (signed in to a server)
+        - Android app (just this phone)
+        - Website
+        - Server / self-hosting
+        - Reading SMS or notifications
+        - Link or tap sync
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add "450 lunch cash"
+        2. Open Home
+        3. ...
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers (if a total looks wrong)
+      description: The made-up entries or Lineup items that show it, and the number you expected.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: App version (Settings), commit or image tag.
+  - type: input
+    id: device
+    attributes:
+      label: Device / browser
+      placeholder: Android 15, Pixel 8 / Firefox 140
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Blur or replace any real amounts and names.

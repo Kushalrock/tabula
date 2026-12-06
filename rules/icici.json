@@ -1,0 +1,29 @@
+{
+  "id": "icici",
+  "name": "ICICI Bank",
+  "about": "Starter patterns written from public alert formats; refine with real messages.",
+  "email_senders": ["credit_cards@icicibank.com", "customernotification@icicibank.com", "alert@icicibank.com"],
+  "sms_senders": ["ICICIB", "ICICIT"],
+  "app_packages": ["com.csam.icici.bank.imobile"],
+  "ignore": [],
+  "patterns": [
+    {
+      "direction": "expense",
+      "regex": "Credit Card XX(?<last4>\\d{4}) has been used for a transaction of INR (?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) on .+? Info:?\\s*(?<merchant>[^.]+)"
+    },
+    {
+      "direction": "expense",
+      "regex": "(?:Acct|Account) XX(?<last4>\\d{4}) (?:is|has been) debited (?:with|for) (?:Rs\\.?|INR)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)(?: on [^;.]+?)?[;.]?\\s*(?:(?<merchant>[A-Za-z][^.;]+?) credited)?"
+    }
+  ],
+  "samples": [
+    {
+      "text": "Your ICICI Bank Credit Card XX4417 has been used for a transaction of INR 1,240.00 on Dec 02, 2026 at 08:15:33. Info: SWIGGY.",
+      "expect": { "direction": "expense", "amount": 124000, "last4": "4417", "merchant": "SWIGGY", "rule": "icici" }
+    },
+    {
+      "text": "ICICI Bank Acct XX5512 debited for Rs 2,000.00 on 01-Dec-26; RIYA SHAH credited. UPI:433612345678.",
+      "expect": { "direction": "expense", "amount": 200000, "last4": "5512", "rule": "generic" }
+    }
+  ]
+}

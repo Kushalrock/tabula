@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_initial_line">Write it down in one breath.</string>
+    <string name="widget_description">This month in one sentence, and a button to add an entry.</string>
+    <string name="widget_label">Tabula</string>
+    <string name="quick_add">Add to Tabula</string>
+    <string name="notification_listener_label">Tabula payment reader</string>
+    <string name="nfc_sync_label">Tabula tap to sync</string>
+</resources>

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+# Flutter
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+*.jks
+*.keystore
+!.env.example
+.data/
+# Personal editor/agent rule files and local design references (kept on disk, not in the repo)
+.clinerules/
+.cursor/
+.windsurf/
+.opencode/
+.github/copilot-instructions.md
+design/

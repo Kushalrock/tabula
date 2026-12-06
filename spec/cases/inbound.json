@@ -1,0 +1,1982 @@
+{
+  "about": "Reading payments from SMS and app notifications. server/src/inbound (cases.test.ts) and app/lib/shared/inbound (app/test/inbound_spec_test.dart) must both pass. Detection writes are compared field by field; parse compares the whole result.",
+  "parse": [
+    {
+      "about": "HDFC card alert by SMS uses the bank's rule",
+      "source": "sms",
+      "sender": "VM-HDFCBK",
+      "text": "Thank you for using your HDFC Bank Credit Card ending 4417 for Rs 1240.00 at SWIGGY on 02-12-2026 20:15:33.",
+      "expect": {
+        "rule": "hdfc",
+        "direction": "expense",
+        "amount": 124000,
+        "currency": "INR",
+        "last4": "4417",
+        "merchant": "Swiggy"
+      }
+    },
+    {
+      "about": "the same card alert from an unknown sender is read by the generic card wording",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Thank you for using your HDFC Bank Credit Card ending 4417 for Rs 1240.00 at SWIGGY on 02-12-2026 20:15:33.",
+      "expect": {
+        "rule": "generic",
+        "direction": "expense",
+        "amount": 124000,
+        "currency": "INR",
+        "last4": "4417",
+        "merchant": "Swiggy"
+      }
+    },
+    {
+      "about": "ICICI UPI debit",
+      "source": "sms",
+      "sender": "JD-ICICIB",
+      "text": "ICICI Bank Acct XX5512 debited for Rs 2,000.00 on 01-Dec-26; RIYA SHAH credited. UPI:433612345678.",
+      "expect": {
+        "rule": "generic",
+        "direction": "expense",
+        "amount": 200000,
+        "currency": "INR",
+        "last4": "5512",
+        "merchant": null
+      }
+    },
+    {
+      "about": "SBI credit by SMS",
+      "source": "sms",
+      "sender": "SBIINB",
+      "text": "Dear SBI User, your A/c X5678 credited by Rs.25,000.00 on 01Dec26 transfer from ARJUN RAO Ref No 433612345679.",
+      "expect": {
+        "rule": "sbi",
+        "direction": "income",
+        "amount": 2500000,
+        "currency": "INR",
+        "last4": "5678",
+        "merchant": "Arjun Rao"
+      }
+    },
+    {
+      "about": "Axis UPI debit",
+      "source": "sms",
+      "sender": "AX-AXISBK",
+      "text": "INR 450.00 debited from A/c no. XX3456 on 02-12-2026 at 20:15:33 IST. UPI/P2M/433612345678/SWIGGY",
+      "expect": {
+        "rule": "axis",
+        "direction": "expense",
+        "amount": 45000,
+        "currency": "INR",
+        "last4": "3456",
+        "merchant": "Swiggy"
+      }
+    },
+    {
+      "about": "declined is ignored",
+      "source": "sms",
+      "sender": "VM-HDFCBK",
+      "text": "Your transaction of Rs. 500 was declined.",
+      "expect": null
+    },
+    {
+      "about": "failed is ignored",
+      "source": "notification",
+      "sender": "net.one97.paytm",
+      "text": "Payment of Rs 300 has failed.",
+      "expect": null
+    },
+    {
+      "about": "zero amount is not a payment",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Rs.0.00 debited from A/c XX1234.",
+      "expect": null
+    },
+    {
+      "about": "a promotion with no amount",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Get 10% cashback on your next order!",
+      "expect": null
+    },
+    {
+      "about": "paise kept",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "INR 1,234.56 debited from A/c XX1234 on 02-12-26.",
+      "expect": {
+        "rule": "generic",
+        "direction": "expense",
+        "amount": 123456,
+        "currency": "INR",
+        "last4": "1234",
+        "merchant": null
+      }
+    },
+    {
+      "about": "ICICI card alert as an iMobile notification uses the bank's rule",
+      "source": "notification",
+      "sender": "com.csam.icici.bank.imobile",
+      "text": "Your ICICI Bank Credit Card XX4417 has been used for a transaction of INR 1,240.00 on Dec 02, 2026 at 08:15:33. Info: SWIGGY.",
+      "expect": {
+        "rule": "icici",
+        "direction": "expense",
+        "amount": 124000,
+        "currency": "INR",
+        "last4": "4417",
+        "merchant": "Swiggy"
+      }
+    },
+    {
+      "about": "an unknown app's card alert is read by the generic card wording",
+      "source": "notification",
+      "sender": "com.example.bank",
+      "text": "Card no. XX4417 used for INR 899.00 on 02-12-26 at Blue Tokai.",
+      "expect": {
+        "rule": "generic",
+        "direction": "expense",
+        "amount": 89900,
+        "currency": "INR",
+        "last4": "4417",
+        "merchant": null
+      }
+    },
+    {
+      "about": "card spent wording from an unknown sender",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Rs.320 spent on your card XX4417 at CHAI POINT on 02-12-26.",
+      "expect": {
+        "rule": "generic",
+        "direction": "expense",
+        "amount": 32000,
+        "currency": "INR",
+        "last4": "4417",
+        "merchant": null
+      }
+    },
+    {
+      "about": "a reminder that money will be debited is ignored",
+      "source": "sms",
+      "sender": "VM-HDFCBK",
+      "text": "Your A/c XX1234 will be debited with Rs 5,000 on 05-12-26 for SIP.",
+      "expect": null
+    },
+    {
+      "about": "a reminder of an auto-debit is ignored",
+      "source": "notification",
+      "sender": "com.snapwork.hdfc",
+      "text": "Rs 649 will be auto-debited from your card ending 4417 on 10-Dec for Netflix.",
+      "expect": null
+    },
+    {
+      "about": "a refund that will be credited later is ignored",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Refund of Rs 450 will be credited to your A/c XX1234 in 5-7 days.",
+      "expect": null
+    },
+    {
+      "about": "a card promotion with amounts is ignored",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Get 10% cashback up to Rs 150 on your Credit Card for transactions of Rs 500 at Amazon. T&C apply.",
+      "expect": null
+    },
+    {
+      "about": "a pre-approved loan offer is ignored",
+      "source": "notification",
+      "sender": "com.snapwork.hdfc",
+      "text": "You have a pre-approved loan of Rs 2,00,000 credited instantly to your account. Apply now.",
+      "expect": null
+    },
+    {
+      "about": "an OTP from a bank app is ignored",
+      "source": "notification",
+      "sender": "com.sbi.lotusintouch",
+      "text": "OTP for card ending 4417 for Rs 1,240.00 at SWIGGY is 482913.",
+      "expect": null
+    },
+    {
+      "about": "spaces and line breaks flattened",
+      "source": "sms",
+      "sender": "AD-OTHRBK",
+      "text": "Rs.\n 99\n has been\n debited from account ending 4417",
+      "expect": {
+        "rule": "generic",
+        "direction": "expense",
+        "amount": 9900,
+        "currency": "INR",
+        "last4": "4417",
+        "merchant": null
+      }
+    }
+  ],
+  "clean_merchant": [
+    [
+      "Pvt. Ltd.",
+      null
+    ],
+    [
+      "Acme Pvt.Ltd",
+      "Acme"
+    ],
+    [
+      "TATA PLAY PRIVATE LIMITED",
+      "Tata Play"
+    ],
+    [
+      "Foo Technologies Pvt. Ltd.,",
+      "Foo"
+    ],
+    [
+      "SWIGGY LIMITED",
+      "Swiggy"
+    ],
+    [
+      "Britto's",
+      "Britto's"
+    ],
+    [
+      "  ",
+      null
+    ],
+    [
+      "ZOMATO PRIVATE LTD.",
+      "Zomato"
+    ],
+    [
+      "Amazon Pay India Pvt. Ltd",
+      "Amazon Pay"
+    ],
+    [
+      "BLUE TOKAI COFFEE ROASTERS PVT LTD",
+      "Blue Tokai Coffee Roasters"
+    ],
+    [
+      "kabir mehta,",
+      "kabir mehta"
+    ],
+    [
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  ],
+  "detect": [
+    {
+      "about": "UPI debit: account by last four, learned merchant rule renames and picks the category",
+      "message": {
+        "id": "r1",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Dear Customer, Rs.450.00 has been debited from account **1234 to VPA swiggy@icici SWIGGY LIMITED on 02-12-26. Your UPI transaction reference number is 433612345678.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [
+          {
+            "pattern": "swig",
+            "name": "Swiggy (short)",
+            "category_id": "c_x"
+          },
+          {
+            "pattern": "swiggy limited",
+            "name": "Swiggy",
+            "category_id": "c_food"
+          }
+        ],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "hdfc",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r1",
+              "source": "sms",
+              "source_ref": "r1",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Dear Customer, Rs.450.00 has been debited from account **1234 to VPA swiggy@icici SWIGGY LIMITED on 02-12-26. Your UPI transaction reference number is 433612345678.",
+              "rule_id": "hdfc",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": "Swiggy",
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": "c_food",
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "short HDFC wording falls back to the generic rule: account found, no merchant",
+      "message": {
+        "id": "r2",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r2",
+              "source": "sms",
+              "source_ref": "r2",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "calendar day is the money time zone's (late evening UTC is the next morning in India)",
+      "message": {
+        "id": "r3",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "AD-OTHRBK",
+        "subject": "",
+        "body": "₹1,240 spent on your card ending 9999 at Britto's.",
+        "received_at": "2026-12-01T20:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r3",
+              "source": "sms",
+              "source_ref": "r3",
+              "source_account": "phone",
+              "sender": "AD-OTHRBK",
+              "snippet": "₹1,240 spent on your card ending 9999 at Britto's.",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 124000,
+              "currency": "INR",
+              "account_id": null,
+              "last4": "9999",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "OTP is ignored",
+      "message": {
+        "id": "r4",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Your OTP for transaction of Rs. 1,240.00 is 482913.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "ignored",
+        "rule": null,
+        "writes": []
+      }
+    },
+    {
+      "about": "statement notice is ignored",
+      "message": {
+        "id": "r5",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-ICICIB",
+        "subject": "",
+        "body": "Your credit card statement is ready. Total due Rs 48,210.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "ignored",
+        "rule": null,
+        "writes": []
+      }
+    },
+    {
+      "about": "same payment already detected from another source within two days: known, nothing written",
+      "message": {
+        "id": "r6",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_old",
+            "source": "sms",
+            "source_ref": "old",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 45000,
+            "currency": "INR",
+            "account_id": null,
+            "last4": "1234",
+            "merchant": null,
+            "date": "2026-12-01",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "known-payment",
+        "rule": "generic",
+        "writes": []
+      }
+    },
+    {
+      "about": "a twin without last four still counts",
+      "message": {
+        "id": "r7",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_old",
+            "source": "sms",
+            "source_ref": "old",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 45000,
+            "currency": "INR",
+            "account_id": null,
+            "last4": null,
+            "merchant": null,
+            "date": "2026-12-03",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "known-payment",
+        "rule": "generic",
+        "writes": []
+      }
+    },
+    {
+      "about": "a different last four is a different payment",
+      "message": {
+        "id": "r8",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_old",
+            "source": "sms",
+            "source_ref": "old",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 45000,
+            "currency": "INR",
+            "account_id": null,
+            "last4": "9999",
+            "merchant": null,
+            "date": "2026-12-02",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r8",
+              "source": "sms",
+              "source_ref": "r8",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "same amount three days apart is a new payment",
+      "message": {
+        "id": "r9",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_old",
+            "source": "sms",
+            "source_ref": "old",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 45000,
+            "currency": "INR",
+            "account_id": null,
+            "last4": "1234",
+            "merchant": null,
+            "date": "2026-11-29",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r9",
+              "source": "sms",
+              "source_ref": "r9",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "a deleted detection is not a twin",
+      "message": {
+        "id": "r10",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_old",
+            "source": "sms",
+            "source_ref": "old",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 45000,
+            "currency": "INR",
+            "account_id": null,
+            "last4": "1234",
+            "merchant": null,
+            "date": "2026-12-02",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": true
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r10",
+              "source": "sms",
+              "source_ref": "r10",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "money out of one account and into another of mine becomes one transfer on the first detection",
+      "message": {
+        "id": "r11",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "SBIINB",
+        "subject": "",
+        "body": "Your A/c X5678 credited by Rs.25,000.00 on 02Dec26 transfer from ARJUN Ref No 1",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_s2",
+            "source": "sms",
+            "source_ref": "s2",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 2500000,
+            "currency": "INR",
+            "account_id": "hdfc",
+            "last4": "1234",
+            "merchant": null,
+            "date": "2026-12-02",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "known-payment",
+        "rule": "sbi",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_s2",
+              "source": "sms",
+              "source_ref": "s2",
+              "source_account": "phone",
+              "sender": "X",
+              "snippet": "x",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 2500000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "transfer",
+              "to_account_id": "sbi",
+              "category_id": null,
+              "pair_id": "d_r11",
+              "updated_at": "0000000000000-0000-p0",
+              "deleted": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "money into a credit card from my bank becomes a card bill payment",
+      "message": {
+        "id": "r12",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "AD-OTHRBK",
+        "subject": "",
+        "body": "INR 12,000.00 credited to your Credit Card ending 4417 on 02-Dec-26.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_b1",
+            "source": "sms",
+            "source_ref": "b1",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 1200000,
+            "currency": "INR",
+            "account_id": "hdfc",
+            "last4": "1234",
+            "merchant": null,
+            "date": "2026-12-02",
+            "status": "pending",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "known-payment",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_b1",
+              "source": "sms",
+              "source_ref": "b1",
+              "source_account": "phone",
+              "sender": "X",
+              "snippet": "x",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 1200000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "card_payment",
+              "to_account_id": "card",
+              "category_id": null,
+              "pair_id": "d_r12",
+              "updated_at": "0000000000000-0000-p0",
+              "deleted": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "a dismissed opposite side is not paired",
+      "message": {
+        "id": "r13",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "SBIINB",
+        "subject": "",
+        "body": "Your A/c X5678 credited by Rs.25,000.00 on 02Dec26 transfer from ARJUN Ref No 1",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [
+          {
+            "id": "d_s2",
+            "source": "sms",
+            "source_ref": "s2",
+            "source_account": "phone",
+            "sender": "X",
+            "snippet": "x",
+            "rule_id": "generic",
+            "direction": "expense",
+            "amount": 2500000,
+            "currency": "INR",
+            "account_id": "hdfc",
+            "last4": "1234",
+            "merchant": null,
+            "date": "2026-12-02",
+            "status": "dismissed",
+            "entry_id": null,
+            "match_entry_id": null,
+            "suggested_kind": null,
+            "to_account_id": null,
+            "category_id": null,
+            "pair_id": null,
+            "updated_at": "0000000000000-0000-p0",
+            "deleted": false
+          }
+        ],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "sbi",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r13",
+              "source": "sms",
+              "source_ref": "r13",
+              "source_account": "phone",
+              "sender": "SBIINB",
+              "snippet": "Your A/c X5678 credited by Rs.25,000.00 on 02Dec26 transfer from ARJUN Ref No 1",
+              "rule_id": "sbi",
+              "direction": "income",
+              "amount": 2500000,
+              "currency": "INR",
+              "account_id": "sbi",
+              "last4": "5678",
+              "merchant": "Arjun",
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "refund wording on money in suggests a refund",
+      "message": {
+        "id": "r14",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "AD-OTHRBK",
+        "subject": "",
+        "body": "Rs.299.00 refunded to your A/c XX1234 for order 4021 from AMAZON.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r14",
+              "source": "sms",
+              "source_ref": "r14",
+              "source_account": "phone",
+              "sender": "AD-OTHRBK",
+              "snippet": "Rs.299.00 refunded to your A/c XX1234 for order 4021 from AMAZON.",
+              "rule_id": "generic",
+              "direction": "income",
+              "amount": 29900,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "refund",
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "money in on a credit card alone is a card bill payment into that card",
+      "message": {
+        "id": "r15",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "AD-OTHRBK",
+        "subject": "",
+        "body": "INR 12,000.00 credited to your Credit Card ending 4417 on 02-Dec-26.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r15",
+              "source": "sms",
+              "source_ref": "r15",
+              "source_account": "phone",
+              "sender": "AD-OTHRBK",
+              "snippet": "INR 12,000.00 credited to your Credit Card ending 4417 on 02-Dec-26.",
+              "rule_id": "generic",
+              "direction": "income",
+              "amount": 1200000,
+              "currency": "INR",
+              "account_id": null,
+              "last4": "4417",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "card_payment",
+              "to_account_id": "card",
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "a bank debit towards a known card is a card bill payment",
+      "message": {
+        "id": "r16",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "AD-OTHRBK",
+        "subject": "",
+        "body": "Rs.12,000.00 debited from A/c XX1234 towards your card payment for card 4417.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r16",
+              "source": "sms",
+              "source_ref": "r16",
+              "source_account": "phone",
+              "sender": "AD-OTHRBK",
+              "snippet": "Rs.12,000.00 debited from A/c XX1234 towards your card payment for card 4417.",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 1200000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "card_payment",
+              "to_account_id": "card",
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "money from a friend by name is a settlement",
+      "message": {
+        "id": "r17",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "SBIINB",
+        "subject": "",
+        "body": "Dear SBI User, your A/c X5678 credited by Rs.650.00 on 01Dec26 transfer from KABIR MEHTA Ref No 433612345679.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [
+          {
+            "name": "Kabir",
+            "upi_id": null
+          }
+        ],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "sbi",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r17",
+              "source": "sms",
+              "source_ref": "r17",
+              "source_account": "phone",
+              "sender": "SBIINB",
+              "snippet": "Dear SBI User, your A/c X5678 credited by Rs.650.00 on 01Dec26 transfer from KABIR MEHTA Ref No 433612345679.",
+              "rule_id": "sbi",
+              "direction": "income",
+              "amount": 65000,
+              "currency": "INR",
+              "account_id": "sbi",
+              "last4": "5678",
+              "merchant": "Kabir Mehta",
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "settlement",
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "money from a friend's UPI id is a settlement",
+      "message": {
+        "id": "r18",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Dear Customer, Rs.650.00 is successfully credited to your account **1234 by VPA kabir@okaxis K M on 01-12-26.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [
+          {
+            "name": "Ka",
+            "upi_id": "Kabir@okaxis"
+          }
+        ],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "hdfc",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r18",
+              "source": "sms",
+              "source_ref": "r18",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Dear Customer, Rs.650.00 is successfully credited to your account **1234 by VPA kabir@okaxis K M on 01-12-26.",
+              "rule_id": "hdfc",
+              "direction": "income",
+              "amount": 65000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": "K M",
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": "settlement",
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "an entry already written by hand on the same account is offered as the same payment",
+      "message": {
+        "id": "r19",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [
+          {
+            "id": "e_other_acct",
+            "date": "2026-12-02",
+            "account_id": "sbi",
+            "amount": 45000,
+            "currency": "INR"
+          },
+          {
+            "id": "e_far",
+            "date": "2026-11-20",
+            "account_id": "hdfc",
+            "amount": 45000,
+            "currency": "INR"
+          },
+          {
+            "id": "e_same",
+            "date": "2026-12-01",
+            "account_id": "hdfc",
+            "amount": 45000,
+            "currency": "INR"
+          }
+        ],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r19",
+              "source": "sms",
+              "source_ref": "r19",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": "hdfc",
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": "e_same",
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "without a known account any account's entry matches",
+      "message": {
+        "id": "r20",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "AD-OTHRBK",
+        "subject": "",
+        "body": "₹1,240 spent on your card ending 9999 at Britto's.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [
+          {
+            "id": "e_any",
+            "date": "2026-12-04",
+            "account_id": "sbi",
+            "amount": 124000,
+            "currency": "INR"
+          }
+        ],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r20",
+              "source": "sms",
+              "source_ref": "r20",
+              "source_account": "phone",
+              "sender": "AD-OTHRBK",
+              "snippet": "₹1,240 spent on your card ending 9999 at Britto's.",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 124000,
+              "currency": "INR",
+              "account_id": null,
+              "last4": "9999",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": "e_any",
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "archived accounts are not matched by last four",
+      "message": {
+        "id": "r21",
+        "source": "sms",
+        "source_account": "phone",
+        "sender": "VM-HDFCBK",
+        "subject": "",
+        "body": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank",
+            "archived": true
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r21",
+              "source": "sms",
+              "source_ref": "r21",
+              "source_account": "phone",
+              "sender": "VM-HDFCBK",
+              "snippet": "Rs.450.00 debited from a/c **1234 to VPA swiggy@icici SWIGGY LTD on 02-12-26",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 45000,
+              "currency": "INR",
+              "account_id": null,
+              "last4": "1234",
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "payment app notification: title and text read together, title starts the snippet",
+      "message": {
+        "id": "r22",
+        "source": "notification",
+        "source_account": "com.phonepe.app",
+        "sender": "com.phonepe.app",
+        "subject": "Paid ₹250 to Ramesh Tea",
+        "body": "Paid   from  bank\n account",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "generic",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r22",
+              "source": "notification",
+              "source_ref": "r22",
+              "source_account": "com.phonepe.app",
+              "sender": "com.phonepe.app",
+              "snippet": "Paid ₹250 to Ramesh Tea — Paid from bank account",
+              "rule_id": "generic",
+              "direction": "expense",
+              "amount": 25000,
+              "currency": "INR",
+              "account_id": null,
+              "last4": null,
+              "merchant": null,
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "about": "a notification from a bank app is read with that bank's rules (matched by app package)",
+      "message": {
+        "id": "r23",
+        "source": "notification",
+        "source_account": "com.snapwork.hdfc",
+        "sender": "com.snapwork.hdfc",
+        "subject": "",
+        "body": "Thank you for using your HDFC Bank Credit Card ending 4417 for Rs 1240.00 at SWIGGY on 02-12-2026 20:15:33.",
+        "received_at": "2026-12-02T10:00:00Z"
+      },
+      "context": {
+        "accounts": [
+          {
+            "id": "hdfc",
+            "last4": "1234",
+            "kind": "bank"
+          },
+          {
+            "id": "sbi",
+            "last4": "5678",
+            "kind": "bank"
+          },
+          {
+            "id": "card",
+            "last4": "4417",
+            "kind": "credit_card"
+          }
+        ],
+        "detections": [],
+        "merchantRules": [],
+        "people": [],
+        "entries": [],
+        "tz": "Asia/Kolkata"
+      },
+      "expect": {
+        "outcome": "detected",
+        "rule": "hdfc",
+        "writes": [
+          {
+            "entity": "detection",
+            "record": {
+              "id": "d_r23",
+              "source": "notification",
+              "source_ref": "r23",
+              "source_account": "com.snapwork.hdfc",
+              "sender": "com.snapwork.hdfc",
+              "snippet": "Thank you for using your HDFC Bank Credit Card ending 4417 for Rs 1240.00 at SWIGGY on 02-12-2026 20:15:33.",
+              "rule_id": "hdfc",
+              "direction": "expense",
+              "amount": 124000,
+              "currency": "INR",
+              "account_id": "card",
+              "last4": "4417",
+              "merchant": "Swiggy",
+              "date": "2026-12-02",
+              "status": "pending",
+              "entry_id": null,
+              "match_entry_id": null,
+              "suggested_kind": null,
+              "to_account_id": null,
+              "category_id": null,
+              "pair_id": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

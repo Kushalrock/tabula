@@ -1,0 +1,3946 @@
+{
+ "about": "insights, lateSources, cardSummary, totals, statement in shared/src/planning.ts + cards.ts and app/lib/shared/planning.dart + cards.dart.",
+ "insights": [
+  {
+   "about": "December so far against the three months before",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "today": "2026-12-12",
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "from": "2026-12-01",
+    "to": "2026-12-31",
+    "spent": 1430000,
+    "earned": 7520000,
+    "kept": 6090000,
+    "categories": [
+     {
+      "id": "food",
+      "total": 1200000,
+      "usual": 400000
+     },
+     {
+      "id": "travel",
+      "total": 230000,
+      "usual": 0
+     }
+    ],
+    "aboveUsual": [
+     {
+      "id": "food",
+      "total": 1200000,
+      "usual": 400000
+     }
+    ],
+    "byTag": {
+     "home": 1200000,
+     "party": 1200000
+    },
+    "months": [
+     {
+      "month": "2026-01",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-02",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-03",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-04",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-05",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-06",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-07",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-08",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-09",
+      "spent": 400000,
+      "earned": 0
+     },
+     {
+      "month": "2026-10",
+      "spent": 400000,
+      "earned": 0
+     },
+     {
+      "month": "2026-11",
+      "spent": 400000,
+      "earned": 0
+     },
+     {
+      "month": "2026-12",
+      "spent": 1430000,
+      "earned": 7520000
+     }
+    ],
+    "lineup": {
+     "total": 55623,
+     "behind": 39457,
+     "items": [
+      {
+       "id": "nf",
+       "name": "Netflix",
+       "month": 20563,
+       "perMonth": 20190,
+       "accrued": 13267,
+       "daysLeft": 10
+      },
+      {
+       "id": "jio",
+       "name": "Jio",
+       "month": 35060,
+       "perMonth": 34423,
+       "accrued": 36190,
+       "daysLeft": 52
+      }
+     ]
+    }
+   }
+  },
+  {
+   "about": "a quarter",
+   "from": "2026-10-01",
+   "to": "2026-12-31",
+   "today": "2027-01-05",
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "from": "2026-10-01",
+    "to": "2026-12-31",
+    "spent": 2230000,
+    "earned": 7520000,
+    "kept": 5290000,
+    "categories": [
+     {
+      "id": "food",
+      "total": 2000000,
+      "usual": 133333
+     },
+     {
+      "id": "travel",
+      "total": 230000,
+      "usual": 0
+     }
+    ],
+    "aboveUsual": [
+     {
+      "id": "food",
+      "total": 2000000,
+      "usual": 133333
+     }
+    ],
+    "byTag": {
+     "home": 2000000,
+     "party": 1200000
+    },
+    "months": [
+     {
+      "month": "2026-01",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-02",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-03",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-04",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-05",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-06",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-07",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-08",
+      "spent": 0,
+      "earned": 0
+     },
+     {
+      "month": "2026-09",
+      "spent": 400000,
+      "earned": 0
+     },
+     {
+      "month": "2026-10",
+      "spent": 400000,
+      "earned": 0
+     },
+     {
+      "month": "2026-11",
+      "spent": 400000,
+      "earned": 0
+     },
+     {
+      "month": "2026-12",
+      "spent": 1430000,
+      "earned": 7520000
+     }
+    ],
+    "lineup": {
+     "total": 55623,
+     "behind": 67579,
+     "items": [
+      {
+       "id": "nf",
+       "name": "Netflix",
+       "month": 20563,
+       "perMonth": 20190,
+       "accrued": 19900,
+       "daysLeft": -9
+      },
+      {
+       "id": "jio",
+       "name": "Jio",
+       "month": 35060,
+       "perMonth": 34423,
+       "accrued": 57679,
+       "daysLeft": 33
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "lateSources": [
+  {
+   "about": "salary arrived; studio found by keyword; Late Co is late",
+   "today": "2026-12-12",
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e90",
+      "kind": "income",
+      "amount": 1,
+      "currency": "INR",
+      "base_amount": 1,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "NEFT studio pvt",
+      "date": "2026-12-03",
+      "tags": [],
+      "source": "web"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": [
+    {
+     "source": {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     "due": "2026-12-02",
+     "daysLate": 10
+    }
+   ]
+  }
+ ],
+ "cardSummary": [
+  {
+   "about": "card with EMI, statement and due dates",
+   "card": "axis",
+   "today": "2026-12-05",
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e93",
+      "kind": "expense",
+      "amount": 70000,
+      "currency": "INR",
+      "base_amount": 70000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "",
+      "date": "2026-11-25",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e94",
+      "kind": "expense",
+      "amount": 30000,
+      "currency": "INR",
+      "base_amount": 30000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "",
+      "date": "2026-11-15",
+      "tags": [],
+      "source": "web"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "used": 691600,
+    "limit": 20000000,
+    "available": 17558400,
+    "lastStatement": "2026-11-20",
+    "nextStatement": "2026-12-20",
+    "dueDate": "2026-12-08",
+    "billSoFar": 70000,
+    "emis": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "emiOwed": 1750000
+   }
+  },
+  {
+   "about": "after this month's statement day",
+   "card": "axis",
+   "today": "2026-12-25",
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "used": 591600,
+    "limit": 20000000,
+    "available": 17658400,
+    "lastStatement": "2026-12-20",
+    "nextStatement": "2027-01-20",
+    "dueDate": "2027-01-08",
+    "billSoFar": 0,
+    "emis": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "emiOwed": 1750000
+   }
+  }
+ ],
+ "totals": [
+  {
+   "about": "December",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "spent": 1430000,
+    "earned": 7520000,
+    "byCategory": {
+     "food": 1200000,
+     "travel": 230000
+    }
+   }
+  }
+ ],
+ "statement": [
+  {
+   "about": "everything this FY",
+   "filters": {
+    "from": "2026-04-01",
+    "to": "2026-12-31"
+   },
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "rows": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "in": 7620000,
+    "out": 2690000,
+    "kept": 4930000,
+    "keptPer100": 65,
+    "byMonth": [
+     {
+      "month": "2026-09",
+      "in": 0,
+      "out": 400000,
+      "kept": -400000
+     },
+     {
+      "month": "2026-10",
+      "in": 0,
+      "out": 400000,
+      "kept": -400000
+     },
+     {
+      "month": "2026-11",
+      "in": 0,
+      "out": 400000,
+      "kept": -400000
+     },
+     {
+      "month": "2026-12",
+      "in": 7620000,
+      "out": 1490000,
+      "kept": 6130000
+     }
+    ],
+    "inBySource": {
+     "": 120000,
+     "acme": 7500000
+    },
+    "outByCategory": {
+     "travel": 290000,
+     "food": 2400000
+    },
+    "tagTotals": {
+     "home": 2400000,
+     "party": 1200000
+    }
+   }
+  },
+  {
+   "about": "food only, expenses",
+   "filters": {
+    "from": "2026-04-01",
+    "to": "2026-12-31",
+    "direction": "expense",
+    "categoryId": "food"
+   },
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e81",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sp",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "INR",
+      "base_amount": 90000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-05",
+      "tags": [],
+      "source": "web",
+      "category_id": "travel"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e83",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-06",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e84",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "category_id": "salary",
+      "source_id": "acme"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e85",
+      "kind": "income",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-08",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e86",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-09",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e87",
+      "kind": "refund",
+      "amount": 20000,
+      "currency": "INR",
+      "base_amount": 20000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-11",
+      "tags": [],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s88",
+      "entry_id": "sp",
+      "person_id": null,
+      "owed": 30000,
+      "paid": 90000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s89",
+      "entry_id": "sp",
+      "person_id": "asha",
+      "owed": 60000,
+      "paid": 0
+     }
+    ],
+    "planned": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 1,
+      "grace_days": 2,
+      "recurring": true,
+      "keywords": [
+       "STUDIO"
+      ],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "late",
+      "name": "Late Co",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 2,
+      "grace_days": 1,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "food",
+      "name": "Food",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "travel",
+      "name": "Travel",
+      "direction": "expense",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "salary",
+      "name": "Salary",
+      "direction": "income",
+      "keywords": [],
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "auto",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 10000,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "rows": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e80",
+      "kind": "expense",
+      "amount": 1200000,
+      "currency": "INR",
+      "base_amount": 1200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [
+       "home",
+       "party"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e79",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e78",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-10-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e77",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-09-10",
+      "tags": [
+       "home"
+      ],
+      "source": "web",
+      "category_id": "food"
+     }
+    ],
+    "in": 0,
+    "out": 2400000,
+    "kept": -2400000,
+    "keptPer100": 0,
+    "byMonth": [
+     {
+      "month": "2026-09",
+      "in": 0,
+      "out": 400000,
+      "kept": -400000
+     },
+     {
+      "month": "2026-10",
+      "in": 0,
+      "out": 400000,
+      "kept": -400000
+     },
+     {
+      "month": "2026-11",
+      "in": 0,
+      "out": 400000,
+      "kept": -400000
+     },
+     {
+      "month": "2026-12",
+      "in": 0,
+      "out": 1200000,
+      "kept": -1200000
+     }
+    ],
+    "inBySource": {},
+    "outByCategory": {
+     "food": 2400000
+    },
+    "tagTotals": {
+     "home": 2400000,
+     "party": 1200000
+    }
+   }
+  }
+ ]
+}

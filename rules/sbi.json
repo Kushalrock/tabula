@@ -1,0 +1,37 @@
+{
+  "id": "sbi",
+  "name": "State Bank of India",
+  "about": "Starter patterns written from public alert formats; refine with real messages.",
+  "email_senders": ["donotreply.sbiatm@alerts.sbi.co.in", "cbssbi.cas@alerts.sbi.co.in", "onlinesbicard@sbicard.com"],
+  "sms_senders": ["SBIINB", "SBIUPI", "ATMSBI", "SBICRD"],
+  "app_packages": ["com.sbi.lotusintouch", "com.sbi.upi", "com.sbi.SBIFreedomPlus"],
+  "ignore": [],
+  "patterns": [
+    {
+      "direction": "expense",
+      "regex": "A/C X+(?<last4>\\d{4}) debited by (?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) on date \\S+ trf to (?<merchant>.+?) Refno"
+    },
+    {
+      "direction": "expense",
+      "regex": "A/c X+(?<last4>\\d{4}) (?:has been )?debited by (?:Rs\\.?|INR)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) on .+? (?:trf to|transfer to) (?<merchant>.+?)(?: Refno| Ref No|\\.|$)"
+    },
+    {
+      "direction": "income",
+      "regex": "A/c X+(?<last4>\\d{4}) (?:has been )?credited by (?:Rs\\.?|INR)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) on .+? (?:transfer from|by) (?<merchant>.+?)(?: Ref No| Refno|\\.|$)"
+    }
+  ],
+  "samples": [
+    {
+      "text": "Dear UPI user A/C X1234 debited by 450.0 on date 02Dec26 trf to SWIGGY Refno 433612345678.",
+      "expect": { "direction": "expense", "amount": 45000, "last4": "1234", "merchant": "SWIGGY", "rule": "sbi" }
+    },
+    {
+      "text": "Dear SBI User, your A/c X5678 debited by Rs.450.00 on 02Dec26 transfer to SWIGGY Ref No 433612345678.",
+      "expect": { "direction": "expense", "amount": 45000, "last4": "5678", "merchant": "SWIGGY", "rule": "sbi" }
+    },
+    {
+      "text": "Dear SBI User, your A/c X5678 credited by Rs.25,000.00 on 01Dec26 transfer from ARJUN RAO Ref No 433612345679.",
+      "expect": { "direction": "income", "amount": 2500000, "last4": "5678", "merchant": "ARJUN RAO", "rule": "sbi" }
+    }
+  ]
+}

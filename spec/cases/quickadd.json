@@ -1,0 +1,280 @@
+{
+  "about": "Quick-add grammar. Both shared/src/quickadd.ts and app/lib/shared/quickadd.dart must pass every case. `expect` lists only the fields checked.",
+  "context": {
+    "today": "2026-12-03",
+    "baseCurrency": "INR",
+    "accounts": [
+      {
+        "id": "acc_cash",
+        "nickname": "cash",
+        "name": "Cash"
+      },
+      {
+        "id": "acc_hdfc",
+        "nickname": "hdfc",
+        "name": "HDFC Savings"
+      },
+      {
+        "id": "acc_upi",
+        "nickname": "upi",
+        "name": "GPay"
+      }
+    ],
+    "categories": [
+      {
+        "id": "cat_food",
+        "name": "Food",
+        "direction": "expense",
+        "keywords": [
+          "swiggy",
+          "zomato",
+          "dinner",
+          "lunch"
+        ]
+      },
+      {
+        "id": "cat_shopping",
+        "name": "Shopping",
+        "direction": "expense",
+        "keywords": [
+          "shoes",
+          "amazon"
+        ]
+      },
+      {
+        "id": "cat_travel",
+        "name": "Travel",
+        "direction": "expense",
+        "keywords": [
+          "uber",
+          "cab",
+          "flight"
+        ]
+      },
+      {
+        "id": "cat_salary",
+        "name": "Salary",
+        "direction": "income",
+        "keywords": [
+          "salary"
+        ]
+      },
+      {
+        "id": "cat_client",
+        "name": "Client work",
+        "direction": "income",
+        "keywords": [
+          "invoice"
+        ]
+      }
+    ],
+    "defaultAccountId": null,
+    "lastUsedAccountId": "acc_hdfc",
+    "history": [
+      {
+        "note": "chai",
+        "category_id": "cat_food"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "input": "5600 shoes cash",
+      "expect": {
+        "ok": true,
+        "direction": "expense",
+        "amount": 560000,
+        "currency": "INR",
+        "account_id": "acc_cash",
+        "category_id": "cat_shopping",
+        "date": "2026-12-03",
+        "note": "shoes",
+        "parsed": [
+          "amount",
+          "account",
+          "category"
+        ]
+      }
+    },
+    {
+      "input": "shoes 5600",
+      "expect": {
+        "ok": true,
+        "amount": 560000,
+        "note": "shoes",
+        "account_id": "acc_hdfc",
+        "parsed": [
+          "amount",
+          "category"
+        ]
+      }
+    },
+    {
+      "input": "5600",
+      "expect": {
+        "ok": true,
+        "amount": 560000,
+        "note": "",
+        "category_id": null,
+        "parsed": [
+          "amount"
+        ]
+      }
+    },
+    {
+      "input": "lunch with team",
+      "expect": {
+        "ok": false,
+        "error": "no_amount",
+        "amount": null,
+        "note": "lunch with team"
+      }
+    },
+    {
+      "input": "+28000 invoice ferro",
+      "expect": {
+        "ok": true,
+        "direction": "income",
+        "amount": 2800000,
+        "category_id": "cat_client",
+        "note": "invoice ferro"
+      }
+    },
+    {
+      "input": "800 tiles #gst",
+      "expect": {
+        "tags": [
+          "gst"
+        ],
+        "note": "tiles"
+      }
+    },
+    {
+      "input": "2400 dinner @arjun",
+      "expect": {
+        "split": {
+          "people": [
+            "arjun"
+          ],
+          "ways": null
+        },
+        "category_id": "cat_food",
+        "note": "dinner"
+      }
+    },
+    {
+      "input": "2400 dinner /4",
+      "expect": {
+        "split": {
+          "people": [],
+          "ways": 4
+        },
+        "note": "dinner"
+      }
+    },
+    {
+      "input": "350 uber yday",
+      "expect": {
+        "date": "2026-12-02",
+        "category_id": "cat_travel",
+        "note": "uber",
+        "parsed": [
+          "date",
+          "amount",
+          "category"
+        ]
+      }
+    },
+    {
+      "input": "12 dec 400 cab",
+      "expect": {
+        "date": "2025-12-12",
+        "amount": 40000,
+        "note": "cab"
+      }
+    },
+    {
+      "input": "400 cab 1 dec",
+      "expect": {
+        "date": "2026-12-01",
+        "amount": 40000,
+        "note": "cab"
+      }
+    },
+    {
+      "input": "400 cab nov 28",
+      "expect": {
+        "date": "2026-11-28",
+        "amount": 40000,
+        "note": "cab"
+      }
+    },
+    {
+      "input": "usd 40 dinner",
+      "expect": {
+        "currency": "USD",
+        "amount": 4000,
+        "note": "dinner"
+      }
+    },
+    {
+      "input": "40 usd dinner",
+      "expect": {
+        "currency": "USD",
+        "amount": 4000,
+        "note": "dinner"
+      }
+    },
+    {
+      "input": "1.5k shoes",
+      "expect": {
+        "amount": 150000
+      }
+    },
+    {
+      "input": "60 chai",
+      "expect": {
+        "category_id": "cat_food"
+      }
+    },
+    {
+      "input": "  5600   Shoes   CASH  ",
+      "expect": {
+        "amount": 560000,
+        "account_id": "acc_cash",
+        "note": "Shoes"
+      }
+    },
+    {
+      "input": "300 cash cash",
+      "expect": {
+        "account_id": "acc_cash",
+        "note": "cash"
+      }
+    },
+    {
+      "input": "1200 printer #studio",
+      "expect": {
+        "tags": [
+          "studio"
+        ],
+        "note": "printer",
+        "parsed": [
+          "amount"
+        ]
+      }
+    }
+  ],
+  "contextOverrides": [
+    {
+      "about": "A fixed default account beats last used.",
+      "override": {
+        "defaultAccountId": "acc_upi"
+      },
+      "input": "900 plumber",
+      "expect": {
+        "account_id": "acc_upi"
+      }
+    }
+  ]
+}

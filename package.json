@@ -1,0 +1,24 @@
+{
+  "name": "tabula",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "schema",
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:up": "docker compose -f deploy/docker-compose.dev.yml up -d",
+    "dev:server": "bun run --cwd server dev",
+    "dev:web": "bun run --cwd web dev",
+    "gen": "bun schema/gen.ts && bun server/src/inbound/gen-dart.ts",
+    "test": "bun test shared server",
+    "typecheck": "tsc -p schema && tsc -p shared && tsc -p server && tsc -p web --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}

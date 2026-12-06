@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an idea for Tabula.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tabula's rule: **quick, easy and insightful, never a chore.** The best requests start from a question you
+        want answered at a glance, or a chore you want gone.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do or know? What is slow, confusing or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could Tabula help? Sketches and examples welcome (made-up numbers only).
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - Android app
+        - Website
+        - Server / self-hosting
+        - Bank message rules
+        - Friends, splits and trips
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else
+      description: Workarounds you use now, other apps that do this well.

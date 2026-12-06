@@ -1,0 +1,4522 @@
+{
+ "about": "freeToSpend(data, today) in shared/src/free.ts and app/lib/shared/free.dart. Outputs compared as JSON without null fields.",
+ "cases": [
+  {
+   "about": "15 Dec: money now minus minimums, Lineup, must-pay (EMI on the card)",
+   "today": "2026-12-15",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "l",
+      "name": "Item",
+      "kind": "auto",
+      "ends_on": "2026-12-31",
+      "started_on": "2026-12-01",
+      "usual_amount": 30000,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 2000000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     }
+    ],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-15",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 17,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [
+     {
+      "id": "l",
+      "name": "Item",
+      "amount": 31000,
+      "date": "2026-12-31",
+      "accountId": "hdfc",
+      "kind": "lineup"
+     }
+    ],
+    "lineupTotal": 31000,
+    "must": [
+     {
+      "id": "marshall",
+      "name": "Marshall",
+      "amount": 250000,
+      "date": "2026-12-20",
+      "accountId": "axis",
+      "kind": "owed"
+     }
+    ],
+    "mustTotal": 250000,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3201400,
+    "perDay": 188318,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 31000,
+     "must": 250000,
+     "planned": 0,
+     "goals": 0,
+     "free": 3201400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 31000,
+      "free": 3969000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 250000,
+      "free": 841600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "salary still coming; unsure income is only maybe",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "gift",
+      "name": "Client X",
+      "direction": "income",
+      "amount": 2000000,
+      "currency": "INR",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": true,
+      "sure": false
+     }
+    ],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [
+     {
+      "id": "acme",
+      "name": "Acme",
+      "amount": 7500000,
+      "date": "2026-12-07",
+      "kind": "source"
+     }
+    ],
+    "comingTotal": 7500000,
+    "late": [],
+    "maybe": [
+     {
+      "id": "gift",
+      "name": "Client X",
+      "amount": 2000000,
+      "date": "2026-12-20",
+      "kind": "planned"
+     }
+    ],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 10982400,
+    "perDay": 406756,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 10982400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "salary late: not counted, warned",
+   "today": "2026-12-08",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "gift",
+      "name": "Client X",
+      "direction": "income",
+      "amount": 2000000,
+      "currency": "INR",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": true,
+      "sure": false
+     }
+    ],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-08",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 24,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [
+     {
+      "id": "acme",
+      "name": "Acme",
+      "amount": 7500000,
+      "date": "2026-12-07",
+      "kind": "source"
+     }
+    ],
+    "maybe": [
+     {
+      "id": "gift",
+      "name": "Client X",
+      "amount": 2000000,
+      "date": "2026-12-20",
+      "kind": "planned"
+     }
+    ],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3482400,
+    "perDay": 145100,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 3482400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": [
+     {
+      "kind": "late",
+      "text": "Acme was due 2026-12-07 and has not arrived",
+      "ref": "acme",
+      "amount": 7500000,
+      "date": "2026-12-07"
+     }
+    ]
+   }
+  },
+  {
+   "about": "salary received",
+   "today": "2026-12-08",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e1",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-07",
+      "tags": [],
+      "source": "web",
+      "source_id": "acme"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-08",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 24,
+    "inAccounts": 11082400,
+    "availableNow": 10982400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 10982400,
+    "perDay": 457600,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 10982400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 11500000,
+      "min": 0,
+      "held": 0,
+      "free": 11500000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "salary moved to the 12th this month",
+   "today": "2026-12-09",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false,
+      "override_month": "2026-12",
+      "override_date": "2026-12-12"
+     }
+    ],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-09",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 23,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [
+     {
+      "id": "acme",
+      "name": "Acme",
+      "amount": 7500000,
+      "date": "2026-12-12",
+      "kind": "source"
+     }
+    ],
+    "comingTotal": 7500000,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 10982400,
+    "perDay": 477496,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 10982400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "salary skipped this month",
+   "today": "2026-12-09",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false,
+      "override_month": "2026-12",
+      "override_date": null
+     }
+    ],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-09",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 23,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3482400,
+    "perDay": 151409,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 3482400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "skip only lasts its month",
+   "today": "2027-01-03",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false,
+      "override_month": "2026-12",
+      "override_date": null
+     }
+    ],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2027-01-03",
+    "monthEnd": "2027-01-31",
+    "daysLeft": 29,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [
+     {
+      "id": "acme",
+      "name": "Acme",
+      "amount": 7500000,
+      "date": "2027-01-07",
+      "kind": "source"
+     }
+    ],
+    "comingTotal": 7500000,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 10982400,
+    "perDay": 378703,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 10982400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "planned expense counts in full until paid",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "repair",
+      "name": "Laptop repair",
+      "direction": "expense",
+      "amount": 500000,
+      "currency": "INR",
+      "date": "2026-12-28",
+      "repeat": "none",
+      "active": true
+     }
+    ],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [
+     {
+      "id": "repair",
+      "name": "Laptop repair",
+      "amount": 500000,
+      "date": "2026-12-28",
+      "kind": "planned"
+     }
+    ],
+    "plannedTotal": 500000,
+    "goalsTotal": 0,
+    "free": 2982400,
+    "perDay": 110459,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 500000,
+     "goals": 0,
+     "free": 2982400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "planned expense paid",
+   "today": "2026-12-12",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e2",
+      "kind": "expense",
+      "amount": 500000,
+      "currency": "INR",
+      "base_amount": 500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "for_kind": "planned",
+      "for_id": "repair"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "repair",
+      "name": "Laptop repair",
+      "direction": "expense",
+      "amount": 500000,
+      "currency": "INR",
+      "date": "2026-12-28",
+      "repeat": "none",
+      "active": true
+     }
+    ],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-12",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 20,
+    "inAccounts": 3082400,
+    "availableNow": 2982400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 2982400,
+    "perDay": 149120,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 2982400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 3500000,
+      "min": 0,
+      "held": 0,
+      "free": 3500000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "EMI and a month plan held back",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 8000000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "plans": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "p",
+      "month": "2026-12",
+      "target_kind": "owed",
+      "target_id": "loan",
+      "amount": 5000000,
+      "closed": false
+     }
+    ],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 8000000,
+    "availableNow": 7900000,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [
+     {
+      "id": "loan",
+      "name": "Education loan",
+      "amount": 1805700,
+      "date": "2026-12-09",
+      "accountId": "bob",
+      "kind": "owed"
+     }
+    ],
+    "mustTotal": 1805700,
+    "planned": [
+     {
+      "id": "p",
+      "name": "Education loan (plan)",
+      "amount": 5000000,
+      "accountId": "bob",
+      "kind": "plan"
+     }
+    ],
+    "plannedTotal": 5000000,
+    "goalsTotal": 0,
+    "free": 1094300,
+    "perDay": 40530,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 1805700,
+     "planned": 5000000,
+     "goals": 0,
+     "free": 1094300
+    },
+    "accounts": [
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 8000000,
+      "min": 100000,
+      "held": 6805700,
+      "free": 1094300,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "paying 6805700 towards the loan with a plan",
+   "today": "2026-12-06",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 8000000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e3",
+      "kind": "expense",
+      "amount": 6805700,
+      "currency": "INR",
+      "base_amount": 6805700,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "plans": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "p",
+      "month": "2026-12",
+      "target_kind": "owed",
+      "target_id": "loan",
+      "amount": 5000000,
+      "closed": false
+     }
+    ],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-06",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 26,
+    "inAccounts": 1194300,
+    "availableNow": 1094300,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 1094300,
+    "perDay": 42088,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 1094300
+    },
+    "accounts": [
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 1194300,
+      "min": 100000,
+      "held": 0,
+      "free": 1094300,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "paying 7000000 towards the loan with a plan",
+   "today": "2026-12-06",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 8000000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e4",
+      "kind": "expense",
+      "amount": 7000000,
+      "currency": "INR",
+      "base_amount": 7000000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "plans": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "p",
+      "month": "2026-12",
+      "target_kind": "owed",
+      "target_id": "loan",
+      "amount": 5000000,
+      "closed": false
+     }
+    ],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-06",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 26,
+    "inAccounts": 1000000,
+    "availableNow": 900000,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 900000,
+    "perDay": 34615,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 900000
+    },
+    "accounts": [
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 1000000,
+      "min": 100000,
+      "held": 0,
+      "free": 900000,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "paying 6000000 towards the loan with a plan",
+   "today": "2026-12-06",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 8000000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e5",
+      "kind": "expense",
+      "amount": 6000000,
+      "currency": "INR",
+      "base_amount": 6000000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "plans": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "p",
+      "month": "2026-12",
+      "target_kind": "owed",
+      "target_id": "loan",
+      "amount": 5000000,
+      "closed": false
+     }
+    ],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-06",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 26,
+    "inAccounts": 2000000,
+    "availableNow": 1900000,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [
+     {
+      "id": "p",
+      "name": "Education loan (plan)",
+      "amount": 805700,
+      "accountId": "bob",
+      "kind": "plan"
+     }
+    ],
+    "plannedTotal": 805700,
+    "goalsTotal": 0,
+    "free": 1094300,
+    "perDay": 42088,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 805700,
+     "goals": 0,
+     "free": 1094300
+    },
+    "accounts": [
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 2000000,
+      "min": 100000,
+      "held": 805700,
+      "free": 1094300,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "auto Lineup item before its charge",
+   "today": "2026-12-15",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-15",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 17,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [
+     {
+      "id": "nf",
+      "name": "Netflix",
+      "amount": 26533,
+      "date": "2026-12-22",
+      "accountId": "hdfc",
+      "kind": "lineup"
+     }
+    ],
+    "lineupTotal": 26533,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3455867,
+    "perDay": 203286,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 26533,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 3455867
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 26533,
+      "free": 3973467,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "auto Lineup charge landed and rolled forward",
+   "today": "2026-12-23",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e6",
+      "kind": "expense",
+      "amount": 19900,
+      "currency": "INR",
+      "base_amount": 19900,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-22",
+      "tags": [],
+      "source": "web",
+      "for_kind": "lineup",
+      "for_id": "nf"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2027-01-21",
+      "started_on": "2026-12-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-23",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 9,
+    "inAccounts": 3562500,
+    "availableNow": 3462500,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [
+     {
+      "id": "nf",
+      "name": "Netflix",
+      "amount": 6633,
+      "date": "2027-01-21",
+      "accountId": "hdfc",
+      "kind": "lineup"
+     }
+    ],
+    "lineupTotal": 6633,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3455867,
+    "perDay": 383985,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 6633,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 3455867
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 3980100,
+      "min": 0,
+      "held": 6633,
+      "free": 3973467,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "a payment covering 2 EMIs",
+   "today": "2026-12-06",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 9000000,
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e7",
+      "kind": "expense",
+      "amount": 6500000,
+      "currency": "INR",
+      "base_amount": 6500000,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan",
+      "covers": 2
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "plans": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "p",
+      "month": "2026-12",
+      "target_kind": "owed",
+      "target_id": "loan",
+      "amount": 5000000,
+      "closed": false
+     }
+    ],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-06",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 26,
+    "inAccounts": 2500000,
+    "availableNow": 2500000,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 0,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [
+     {
+      "id": "p",
+      "name": "Education loan (plan)",
+      "amount": 2111400,
+      "accountId": "bob",
+      "kind": "plan"
+     }
+    ],
+    "plannedTotal": 2111400,
+    "goalsTotal": 0,
+    "free": 388600,
+    "perDay": 14946,
+    "jars": {
+     "minimums": 0,
+     "lineup": 0,
+     "must": 0,
+     "planned": 2111400,
+     "goals": 0,
+     "free": 388600
+    },
+    "accounts": [
+     {
+      "id": "bob",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 2500000,
+      "min": 0,
+      "held": 2111400,
+      "free": 388600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "EMIs paid ahead (paid_until)",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true,
+      "paid_until": "2027-11-30"
+     }
+    ],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3482400,
+    "perDay": 128978,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 3482400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "paid_until has passed",
+   "today": "2027-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true,
+      "paid_until": "2027-11-30"
+     }
+    ],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2027-12-05",
+    "monthEnd": "2027-12-31",
+    "daysLeft": 27,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [
+     {
+      "id": "loan",
+      "name": "Education loan",
+      "amount": 1805700,
+      "date": "2027-12-09",
+      "accountId": "bob",
+      "kind": "owed"
+     }
+    ],
+    "mustTotal": 1805700,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 1676700,
+    "perDay": 62100,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 1805700,
+     "planned": 0,
+     "goals": 0,
+     "free": 1676700
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 1805700,
+      "free": -1805700,
+      "short": true
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": [
+     {
+      "kind": "short",
+      "ref": "bob",
+      "amount": 1805700,
+      "date": "2027-12-09",
+      "items": [
+       "Education loan"
+      ],
+      "text": "Bank of Baroda needs 1805700 more by 2027-12-09 for Education loan"
+     }
+    ]
+   }
+  },
+  {
+   "about": "account short for what is paid from it",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [
+     {
+      "id": "loan",
+      "name": "Education loan",
+      "amount": 1805700,
+      "date": "2026-12-09",
+      "accountId": "bob",
+      "kind": "owed"
+     }
+    ],
+    "mustTotal": 1805700,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 1676700,
+    "perDay": 62100,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 1805700,
+     "planned": 0,
+     "goals": 0,
+     "free": 1676700
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 1805700,
+      "free": -1805700,
+      "short": true
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": [
+     {
+      "kind": "short",
+      "ref": "bob",
+      "amount": 1805700,
+      "date": "2026-12-09",
+      "items": [
+       "Education loan"
+      ],
+      "text": "Bank of Baroda needs 1805700 more by 2026-12-09 for Education loan"
+     }
+    ]
+   }
+  },
+  {
+   "about": "lending from an account lowers it",
+   "today": "2026-12-15",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i",
+      "person_id": "asha",
+      "kind": "lent",
+      "amount": 200000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": "",
+      "account_id": "hdfc"
+     }
+    ],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-15",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 17,
+    "inAccounts": 3382400,
+    "availableNow": 3282400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3282400,
+    "perDay": 193082,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": 3282400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 3800000,
+      "min": 0,
+      "held": 0,
+      "free": 3800000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "friend paid a bill: no account moves, my share is held back",
+   "today": "2026-12-15",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "din",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "base_amount": 300000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "Dinner",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "paid_by": "asha"
+     }
+    ],
+    "shares": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s9",
+      "entry_id": "din",
+      "person_id": null,
+      "owed": 150000,
+      "paid": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "s10",
+      "entry_id": "din",
+      "person_id": "asha",
+      "owed": 150000,
+      "paid": 300000
+     }
+    ],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "asha",
+      "name": "Asha",
+      "archived": false
+     }
+    ]
+   },
+   "expect": {
+    "today": "2026-12-15",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 17,
+    "inAccounts": 3582400,
+    "availableNow": 3482400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [
+     {
+      "id": "asha",
+      "name": "You owe Asha",
+      "amount": 150000,
+      "kind": "friend"
+     }
+    ],
+    "mustTotal": 150000,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3332400,
+    "perDay": 196024,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 150000,
+     "planned": 0,
+     "goals": 0,
+     "free": 3332400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4000000,
+      "min": 0,
+      "held": 0,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "SIP withdrawal does not count as paying in",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e11",
+      "kind": "income",
+      "amount": 500000,
+      "currency": "INR",
+      "base_amount": 500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "sip"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sip",
+      "name": "SIP",
+      "mode": "fixed",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     }
+    ],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 4082400,
+    "availableNow": 3982400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [
+     {
+      "id": "sip",
+      "name": "SIP",
+      "amount": 500000,
+      "date": "2026-12-10",
+      "accountId": "hdfc",
+      "kind": "investment"
+     }
+    ],
+    "mustTotal": 500000,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": 3482400,
+    "perDay": 128978,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 500000,
+     "planned": 0,
+     "goals": 0,
+     "free": 3482400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 4500000,
+      "min": 0,
+      "held": 500000,
+      "free": 4000000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "SIP partly paid; choice investment with a month plan",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e12",
+      "kind": "expense",
+      "amount": 200000,
+      "currency": "INR",
+      "base_amount": 200000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "sip"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e13",
+      "kind": "expense",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "for_kind": "investment",
+      "for_id": "mf"
+     }
+    ],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [],
+    "owed": [],
+    "investments": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sip",
+      "name": "SIP",
+      "mode": "fixed",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "mf",
+      "name": "Index fund",
+      "mode": "choice",
+      "amount": 300000,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     }
+    ],
+    "plans": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "p2",
+      "month": "2026-12",
+      "target_kind": "investment",
+      "target_id": "mf",
+      "amount": 200000,
+      "closed": false
+     }
+    ],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 3332400,
+    "availableNow": 3232400,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [],
+    "lineupTotal": 0,
+    "must": [
+     {
+      "id": "sip",
+      "name": "SIP",
+      "amount": 300000,
+      "date": "2026-12-10",
+      "accountId": "hdfc",
+      "kind": "investment"
+     }
+    ],
+    "mustTotal": 300000,
+    "planned": [
+     {
+      "id": "p2",
+      "name": "Index fund (plan)",
+      "amount": 150000,
+      "accountId": "hdfc",
+      "kind": "plan"
+     }
+    ],
+    "plannedTotal": 150000,
+    "goalsTotal": 0,
+    "free": 2782400,
+    "perDay": 103052,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 0,
+     "must": 300000,
+     "planned": 150000,
+     "goals": 0,
+     "free": 2782400
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 3750000,
+      "min": 0,
+      "held": 450000,
+      "free": 3300000,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 100000,
+      "min": 100000,
+      "held": 0,
+      "free": 0,
+      "short": false
+     },
+     {
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "balance": 74000,
+      "min": 0,
+      "held": 0,
+      "free": 74000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -591600,
+      "min": 0,
+      "held": 0,
+      "free": 591600,
+      "short": false
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "about": "a real month: rent, card, goals, wallet, foreign and archived accounts left out",
+   "today": "2026-12-05",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 2500000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 120000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "paytm",
+      "name": "Paytm",
+      "kind": "upi_wallet",
+      "currency": "INR",
+      "opening_balance": 30000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -150000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "usd",
+      "name": "USD cash",
+      "kind": "foreign_cash",
+      "currency": "USD",
+      "opening_balance": 20000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "old",
+      "name": "Old bank",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 999999,
+      "archived": true,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": true,
+      "id": "gone",
+      "name": "Deleted bank",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 999999,
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e14",
+      "kind": "expense",
+      "amount": 45000,
+      "currency": "INR",
+      "base_amount": 45000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "Groceries",
+      "date": "2026-12-02",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e15",
+      "kind": "expense",
+      "amount": 120000,
+      "currency": "INR",
+      "base_amount": 120000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "Shoes",
+      "date": "2026-12-03",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e16",
+      "kind": "transfer",
+      "amount": 50000,
+      "currency": "INR",
+      "base_amount": 50000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-03",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "paytm"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e17",
+      "kind": "card_payment",
+      "amount": 150000,
+      "currency": "INR",
+      "base_amount": 150000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-04",
+      "tags": [],
+      "source": "web",
+      "to_account_id": "axis"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": true,
+      "id": "e18",
+      "kind": "expense",
+      "amount": 999999,
+      "currency": "INR",
+      "base_amount": 999999,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-12-10",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e19",
+      "kind": "income",
+      "amount": 7500000,
+      "currency": "INR",
+      "base_amount": 7500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2026-11-07",
+      "tags": [],
+      "source": "web",
+      "source_id": "acme"
+     }
+    ],
+    "shares": [],
+    "ious": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "b1",
+      "person_id": "ravi",
+      "kind": "borrowed",
+      "amount": 100000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": "",
+      "account_id": "hdfc"
+     }
+    ],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio retainer",
+      "direction": "income",
+      "expected": 1500000,
+      "day": 25,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "rentin",
+      "name": "Old flat",
+      "direction": "expense",
+      "expected": 100000,
+      "day": 3,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "rent",
+      "name": "Rent",
+      "direction": "expense",
+      "amount": 1800000,
+      "currency": "INR",
+      "date": "2026-10-01",
+      "repeat": "monthly",
+      "active": true,
+      "account_id": "hdfc"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bonus",
+      "name": "Bonus",
+      "direction": "income",
+      "amount": 1000000,
+      "currency": "INR",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "tax",
+      "name": "Advance tax",
+      "direction": "expense",
+      "amount": 300000,
+      "currency": "INR",
+      "date": "2026-12-15",
+      "repeat": "none",
+      "active": true,
+      "account_id": "bob"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "trip",
+      "name": "Trip refund",
+      "direction": "income",
+      "amount": 80000,
+      "currency": "INR",
+      "date": "2026-12-01",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "usd",
+      "name": "USD thing",
+      "direction": "expense",
+      "amount": 100,
+      "currency": "USD",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "off",
+      "name": "Paused",
+      "direction": "expense",
+      "amount": 100,
+      "currency": "INR",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": false
+     }
+    ],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "prepaid",
+      "ends_on": "2027-02-02",
+      "started_on": "2026-11-10",
+      "usual_amount": 95000,
+      "usual_days": 84,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "skin",
+      "name": "Skincare",
+      "kind": "runs_out",
+      "ends_on": "2026-12-01",
+      "started_on": "2026-11-01",
+      "usual_amount": 250000,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "phone",
+      "name": "Phone EMI",
+      "kind": "emi",
+      "left": 900000,
+      "must_amount": 300000,
+      "due_day": 31,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 3
+     }
+    ],
+    "investments": [],
+    "plans": [],
+    "goals": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "g",
+      "kind": "envelope",
+      "name": "Goa trip",
+      "target": 3000000,
+      "currency": "INR",
+      "saved": 400000,
+      "colour": "#000",
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "w",
+      "kind": "wish",
+      "name": "Goa trip",
+      "target": 3000000,
+      "currency": "INR",
+      "saved": 50000,
+      "colour": "#000",
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ga",
+      "kind": "envelope",
+      "name": "Goa trip",
+      "target": 3000000,
+      "currency": "INR",
+      "saved": 400000,
+      "colour": "#000",
+      "archived": true
+     }
+    ],
+    "people": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ravi",
+      "name": "Ravi",
+      "archived": false
+     }
+    ]
+   },
+   "expect": {
+    "today": "2026-12-05",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 27,
+    "inAccounts": 9935000,
+    "availableNow": 9835000,
+    "coming": [
+     {
+      "id": "acme",
+      "name": "Acme",
+      "amount": 7500000,
+      "date": "2026-12-07",
+      "kind": "source"
+     },
+     {
+      "id": "studio",
+      "name": "Studio retainer",
+      "amount": 1500000,
+      "date": "2026-12-25",
+      "kind": "source"
+     },
+     {
+      "id": "bonus",
+      "name": "Bonus",
+      "amount": 1000000,
+      "date": "2026-12-20",
+      "kind": "planned"
+     }
+    ],
+    "comingTotal": 10000000,
+    "late": [
+     {
+      "id": "trip",
+      "name": "Trip refund",
+      "amount": 80000,
+      "date": "2026-12-01",
+      "kind": "planned"
+     }
+    ],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [
+     {
+      "id": "jio",
+      "name": "Jio",
+      "amount": 58810,
+      "date": "2027-02-02",
+      "accountId": "hdfc",
+      "kind": "lineup"
+     },
+     {
+      "id": "skin",
+      "name": "Skincare",
+      "amount": 508333,
+      "date": "2026-12-01",
+      "accountId": "axis",
+      "kind": "lineup"
+     }
+    ],
+    "lineupTotal": 567143,
+    "must": [
+     {
+      "id": "phone",
+      "name": "Phone EMI",
+      "amount": 300000,
+      "date": "2026-12-31",
+      "accountId": "axis",
+      "kind": "owed"
+     },
+     {
+      "id": "ravi",
+      "name": "You owe Ravi",
+      "amount": 100000,
+      "kind": "friend"
+     }
+    ],
+    "mustTotal": 400000,
+    "planned": [
+     {
+      "id": "rent",
+      "name": "Rent",
+      "amount": 1800000,
+      "date": "2026-12-01",
+      "accountId": "hdfc",
+      "kind": "planned"
+     },
+     {
+      "id": "tax",
+      "name": "Advance tax",
+      "amount": 300000,
+      "date": "2026-12-15",
+      "accountId": "bob",
+      "kind": "planned"
+     }
+    ],
+    "plannedTotal": 2100000,
+    "goalsTotal": 400000,
+    "free": 16367857,
+    "perDay": 606217,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 567143,
+     "must": 400000,
+     "planned": 2100000,
+     "goals": 400000,
+     "free": 16367857
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 9855000,
+      "min": 0,
+      "held": 1858810,
+      "free": 7996190,
+      "short": false
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 120000,
+      "min": 100000,
+      "held": 300000,
+      "free": -280000,
+      "short": true
+     },
+     {
+      "id": "paytm",
+      "name": "Paytm",
+      "kind": "upi_wallet",
+      "balance": 80000,
+      "min": 0,
+      "held": 0,
+      "free": 80000,
+      "short": false
+     },
+     {
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "balance": -120000,
+      "min": 0,
+      "held": 808333,
+      "free": 928333,
+      "short": false
+     }
+    ],
+    "warnings": [
+     {
+      "kind": "short",
+      "ref": "bob",
+      "amount": 280000,
+      "date": "2026-12-15",
+      "items": [
+       "Advance tax"
+      ],
+      "text": "Bank of Baroda needs 280000 more by 2026-12-15 for Advance tax"
+     },
+     {
+      "kind": "late",
+      "text": "Trip refund was due 2026-12-01 and has not arrived",
+      "ref": "trip",
+      "amount": 80000,
+      "date": "2026-12-01"
+     }
+    ]
+   }
+  },
+  {
+   "about": "below its minimum with nothing due, and short this month",
+   "today": "2026-12-10",
+   "data": {
+    "baseCurrency": "INR",
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 50000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 20000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     }
+    ],
+    "entries": [],
+    "shares": [],
+    "ious": [],
+    "sources": [],
+    "planned": [],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ins",
+      "name": "Insurance",
+      "kind": "bill",
+      "ends_on": "2026-12-20",
+      "started_on": "2026-01-01",
+      "usual_amount": 1200000,
+      "usual_days": 365,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ],
+    "owed": [],
+    "investments": [],
+    "plans": [],
+    "goals": [],
+    "people": []
+   },
+   "expect": {
+    "today": "2026-12-10",
+    "monthEnd": "2026-12-31",
+    "daysLeft": 22,
+    "inAccounts": 70000,
+    "availableNow": -30000,
+    "coming": [],
+    "comingTotal": 0,
+    "late": [],
+    "maybe": [],
+    "minimums": 100000,
+    "lineup": [
+     {
+      "id": "ins",
+      "name": "Insurance",
+      "amount": 1239452,
+      "date": "2026-12-20",
+      "accountId": "hdfc",
+      "kind": "lineup"
+     }
+    ],
+    "lineupTotal": 1239452,
+    "must": [],
+    "mustTotal": 0,
+    "planned": [],
+    "plannedTotal": 0,
+    "goalsTotal": 0,
+    "free": -1269452,
+    "perDay": -57702,
+    "jars": {
+     "minimums": 100000,
+     "lineup": 1239452,
+     "must": 0,
+     "planned": 0,
+     "goals": 0,
+     "free": -1269452
+    },
+    "accounts": [
+     {
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "balance": 50000,
+      "min": 0,
+      "held": 1239452,
+      "free": -1189452,
+      "short": true
+     },
+     {
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "balance": 20000,
+      "min": 100000,
+      "held": 0,
+      "free": -80000,
+      "short": false
+     }
+    ],
+    "warnings": [
+     {
+      "kind": "short",
+      "ref": "hdfc",
+      "amount": 1189452,
+      "date": "2026-12-20",
+      "items": [
+       "Insurance"
+      ],
+      "text": "HDFC needs 1189452 more by 2026-12-20 for Insurance"
+     },
+     {
+      "kind": "below_min",
+      "ref": "bob",
+      "amount": 80000,
+      "text": "Bank of Baroda is 80000 below its minimum"
+     },
+     {
+      "kind": "negative",
+      "text": "Short this month",
+      "amount": 1269452
+     }
+    ]
+   }
+  }
+ ]
+}

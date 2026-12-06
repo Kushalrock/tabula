@@ -1,0 +1,33 @@
+{
+  "about": "Money formatting and amount parsing. Both shared/src/money.ts and app/lib/shared/money.dart must pass every case.",
+  "format": [
+    { "amount": 124050, "currency": "INR", "opts": { "grouping": "indian" }, "expect": "₹1,240.50" },
+    { "amount": 125000000, "currency": "INR", "opts": { "grouping": "indian" }, "expect": "₹12,50,000" },
+    { "amount": 125000000, "currency": "INR", "opts": { "grouping": "international" }, "expect": "₹1,250,000" },
+    { "amount": 4230000, "currency": "INR", "opts": { "grouping": "indian" }, "expect": "₹42,300" },
+    { "amount": 4230000, "currency": "INR", "opts": { "grouping": "indian", "minor": "always" }, "expect": "₹42,300.00" },
+    { "amount": 4230050, "currency": "INR", "opts": { "grouping": "indian", "minor": "never" }, "expect": "₹42,301" },
+    { "amount": 2800000, "currency": "INR", "opts": { "grouping": "indian", "sign": "in" }, "expect": "+₹28,000" },
+    { "amount": -50000, "currency": "INR", "opts": {}, "expect": "−₹500" },
+    { "amount": 4000, "currency": "USD", "opts": {}, "expect": "$40" },
+    { "amount": 4050, "currency": "USD", "opts": {}, "expect": "$40.50" },
+    { "amount": 1500, "currency": "JPY", "opts": {}, "expect": "¥1,500" },
+    { "amount": 12345, "currency": "AED", "opts": {}, "expect": "AED 123.45" },
+    { "amount": 1234, "currency": "KWD", "opts": {}, "expect": "KWD 1.234" },
+    { "amount": 99, "currency": "INR", "opts": { "bare": true }, "expect": "0.99" },
+    { "amount": 0, "currency": "INR", "opts": {}, "expect": "₹0" },
+    { "amount": 10000000000, "currency": "INR", "opts": { "grouping": "indian" }, "expect": "₹10,00,00,000" }
+  ],
+  "parse": [
+    { "text": "5600", "currency": "INR", "expect": 560000 },
+    { "text": "5,600", "currency": "INR", "expect": 560000 },
+    { "text": "1240.5", "currency": "INR", "expect": 124050 },
+    { "text": "1240.505", "currency": "INR", "expect": 124051 },
+    { "text": "1.5k", "currency": "INR", "expect": 150000 },
+    { "text": "2l", "currency": "INR", "expect": 20000000 },
+    { "text": "40", "currency": "USD", "expect": 4000 },
+    { "text": "1500", "currency": "JPY", "expect": 1500 },
+    { "text": "shoes", "currency": "INR", "expect": null },
+    { "text": "12.", "currency": "INR", "expect": null }
+  ]
+}

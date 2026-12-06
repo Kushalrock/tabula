@@ -1,0 +1,49 @@
+{
+  "about": "Lineup accrual. Both shared/src/lineup.ts and app/lib/shared/lineup.dart must pass every case. Amounts in paise.",
+  "cases": [
+    {
+      "about": "Airtel: ends in 2 months, usual 3 months for ₹950 — set aside evenly until it ends",
+      "item": { "started_on": "2026-12-01", "ends_on": "2027-02-01", "usual_amount": 95000, "usual_days": 90, "active": true, "set_aside": 0 },
+      "today": "2026-12-16",
+      "expect": { "windowDays": 62, "accruedBy": 22984, "toSetAside": 22984, "monthlyCost": 32128, "monthAccrual": { "2026-12": 47500, "2027-01": 47500, "2027-02": 29556 } }
+    },
+    {
+      "about": "Stretched 15 days for free: same cost over more days, smaller monthly share",
+      "item": { "started_on": "2026-12-01", "ends_on": "2027-02-16", "usual_amount": 95000, "usual_days": 90, "active": true, "set_aside": 10000 },
+      "today": "2026-12-16",
+      "expect": { "windowDays": 77, "accruedBy": 18506, "toSetAside": 8506, "monthAccrual": { "2026-12": 38247 } }
+    },
+    {
+      "about": "Monthly subscription",
+      "item": { "started_on": "2026-11-22", "ends_on": "2026-12-22", "usual_amount": 19900, "usual_days": 30, "active": true, "set_aside": 0 },
+      "today": "2026-12-05",
+      "expect": { "windowDays": 30, "accruedBy": 8623, "monthlyCost": 20190, "monthAccrual": { "2026-12": 20563 } }
+    },
+    {
+      "about": "Lapsed items cost nothing",
+      "item": { "started_on": "2026-11-22", "ends_on": "2026-12-22", "usual_amount": 19900, "usual_days": 30, "active": false, "set_aside": 0 },
+      "today": "2026-12-05",
+      "expect": { "accruedBy": 0, "toSetAside": 0, "monthAccrual": { "2026-12": 0 } }
+    },
+    {
+      "about": "Past the end date: fully accrued",
+      "item": { "started_on": "2026-01-07", "ends_on": "2026-12-01", "usual_amount": 2916400, "usual_days": 365, "active": true, "set_aside": 2000000 },
+      "today": "2026-12-05",
+      "expect": { "accruedBy": 2916400, "toSetAside": 916400 }
+    }
+  ],
+  "renewals": [
+    {
+      "about": "Renewed early: the new period stacks on the old end date",
+      "item": { "ends_on": "2027-02-14" },
+      "on": "2027-02-10", "days": 90, "amount": 89900,
+      "expect": { "started_on": "2027-02-10", "ends_on": "2027-05-15", "usual_days": 90, "usual_amount": 89900, "set_aside": 0 }
+    },
+    {
+      "about": "Renewed after it lapsed: starts from the payment day",
+      "item": { "ends_on": "2027-02-14" },
+      "on": "2027-02-20", "days": 30, "amount": 34900,
+      "expect": { "started_on": "2027-02-20", "ends_on": "2027-03-22", "usual_days": 30, "usual_amount": 34900, "set_aside": 0 }
+    }
+  ]
+}

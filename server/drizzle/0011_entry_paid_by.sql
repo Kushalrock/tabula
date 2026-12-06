@@ -1,0 +1,1 @@
+ALTER TABLE "entry" ADD COLUMN "paid_by" text;

@@ -1,0 +1,37 @@
+{
+  "id": "hdfc",
+  "name": "HDFC Bank",
+  "about": "Starter patterns written from public alert formats; refine with real messages.",
+  "email_senders": ["alerts@hdfcbank.net", "alerts@hdfcbank.bank.in"],
+  "sms_senders": ["HDFCBK", "HDFCBN"],
+  "app_packages": ["com.snapwork.hdfc", "com.hdfcbank.payzapp"],
+  "ignore": [],
+  "patterns": [
+    {
+      "direction": "expense",
+      "regex": "Credit Card ending (?<last4>\\d{4}) for (?:Rs\\.?|INR)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) at (?<merchant>.+?) on \\d"
+    },
+    {
+      "direction": "expense",
+      "regex": "Rs\\.?\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) has been debited from (?:account|A/c) \\**X*(?<last4>\\d{4}) to VPA \\S+ (?<merchant>.+?) on \\d"
+    },
+    {
+      "direction": "income",
+      "regex": "Rs\\.?\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) (?:is|has been) successfully credited to your account \\**X*(?<last4>\\d{4}) by VPA \\S+ (?<merchant>.+?) on \\d"
+    }
+  ],
+  "samples": [
+    {
+      "text": "Thank you for using your HDFC Bank Credit Card ending 4417 for Rs 1240.00 at SWIGGY on 02-12-2026 20:15:33.",
+      "expect": { "direction": "expense", "amount": 124000, "last4": "4417", "merchant": "SWIGGY", "rule": "hdfc" }
+    },
+    {
+      "text": "Dear Customer, Rs.450.00 has been debited from account **1234 to VPA swiggy@icici SWIGGY LIMITED on 02-12-26. Your UPI transaction reference number is 433612345678.",
+      "expect": { "direction": "expense", "amount": 45000, "last4": "1234", "merchant": "SWIGGY LIMITED", "rule": "hdfc" }
+    },
+    {
+      "text": "Dear Customer, Rs.650.00 is successfully credited to your account **1234 by VPA kabir@okaxis KABIR MEHTA on 01-12-26.",
+      "expect": { "direction": "income", "amount": 65000, "last4": "1234", "merchant": "KABIR MEHTA", "rule": "hdfc" }
+    }
+  ]
+}

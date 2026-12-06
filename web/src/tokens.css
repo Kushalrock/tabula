@@ -1,0 +1,52 @@
+:root{
+  --ink-noteGreen:#1F3A2E;
+  --ink-oxblood:#8A2E2A;
+  --ink-indigo:#2F3E6B;
+  --ink-ochre:#B7862E;
+  --ink-plum:#5A3B66;
+  --ink-gold:#D9BE86;
+  --book-personal:#1F3A2E;
+  --book-studio:#5A3B66;
+  --book-flat:#8A2E2A;
+  --font-serif:'Instrument Serif', Georgia, serif;
+  --font-sans:'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:'Geist Mono', ui-monospace, monospace;
+}
+[data-theme="note"]{
+  --bg:#F4EEE1;
+  --surface:#FBF7EE;
+  --surface2:#E8E0CF;
+  --ink:#1C1A16;
+  --inkQuiet:#6B6457;
+  --accent:#1F3A2E;
+  --onAccent:#F4EEE1;
+  --ruleStrong:#CFC4AE;
+  --rule:#E2D9C6;
+  --ruleSoft:#DCD3C1;
+}
+[data-theme="vault"]{
+  --bg:#17171A;
+  --surface:#212125;
+  --surface2:#2A2A2F;
+  --ink:#EDE7DA;
+  --inkQuiet:#A39C8E;
+  --accent:#D9BE86;
+  --onAccent:#17171A;
+  --ruleStrong:#3A393E;
+  --rule:#2E2D31;
+  --ruleSoft:#2E2D31;
+}
+[data-theme="passbook"]{
+  --bg:#E5E9EE;
+  --surface:#F3F5F7;
+  --surface2:#D9DFE7;
+  --ink:#1A1F2E;
+  --inkQuiet:#5E6575;
+  --accent:#23305A;
+  --onAccent:#F3F5F7;
+  --ruleStrong:#C3CAD5;
+  --rule:#C9D0DA;
+  --ruleSoft:#C9D0DA;
+}
+[data-book="studio"]{ --accent: var(--book-studio); }
+[data-book="flat"]{ --accent: var(--book-flat); }

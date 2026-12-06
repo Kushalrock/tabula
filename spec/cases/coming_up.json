@@ -1,0 +1,1286 @@
+{
+ "about": "comingUp(data, today, days) in shared/src/planning.ts and app/lib/shared/planning.dart.",
+ "cases": [
+  {
+   "about": "the next 30 days: salary, rent, subscriptions, Lineup, card bill, EMIs, SIP",
+   "today": "2026-12-05",
+   "days": 30,
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "paytm",
+      "name": "Paytm",
+      "kind": "upi_wallet",
+      "currency": "INR",
+      "opening_balance": 30000,
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e73",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "",
+      "date": "2026-11-25",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e74",
+      "kind": "expense",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "",
+      "date": "2026-12-02",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e75",
+      "kind": "income",
+      "amount": 1500000,
+      "currency": "INR",
+      "base_amount": 1500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2027-01-02",
+      "tags": [],
+      "source": "web",
+      "source_id": "studio"
+     }
+    ],
+    "shares": [],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "rent",
+      "name": "Rent",
+      "direction": "expense",
+      "amount": 1800000,
+      "currency": "INR",
+      "date": "2026-11-01",
+      "repeat": "monthly",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bonus",
+      "name": "Bonus",
+      "direction": "income",
+      "amount": 1000000,
+      "currency": "INR",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "old",
+      "name": "Old",
+      "direction": "expense",
+      "amount": 500000,
+      "currency": "INR",
+      "date": "2026-11-01",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "q",
+      "name": "Quarterly",
+      "direction": "expense",
+      "amount": 1000,
+      "currency": "INR",
+      "date": "2026-10-15",
+      "repeat": "quarterly",
+      "active": true
+     }
+    ],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 1500000,
+      "day": 2,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ex",
+      "name": "Maid",
+      "direction": "expense",
+      "expected": 300000,
+      "day": 1,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sub",
+      "name": "Spotify",
+      "amount": 11900,
+      "currency": "INR",
+      "period": "monthly",
+      "next_date": "2026-12-12",
+      "status": "active",
+      "match": "spotify"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "c",
+      "name": "On card",
+      "amount": 11900,
+      "currency": "INR",
+      "period": "monthly",
+      "next_date": "2026-12-12",
+      "status": "active",
+      "match": "spotify",
+      "account_id": "axis"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "y",
+      "name": "Domain",
+      "amount": 90000,
+      "currency": "INR",
+      "period": "yearly",
+      "next_date": "2026-12-30",
+      "status": "active",
+      "match": "spotify"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "x",
+      "name": "Spotify",
+      "amount": 11900,
+      "currency": "INR",
+      "period": "monthly",
+      "next_date": "2026-12-12",
+      "status": "cancelled",
+      "match": "spotify"
+     }
+    ],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 500000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ahead",
+      "name": "Ahead",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 15,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true,
+      "paid_until": "2027-01-31"
+     }
+    ],
+    "investments": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sip",
+      "name": "SIP",
+      "mode": "fixed",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "mf",
+      "name": "SIP",
+      "mode": "choice",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     }
+    ],
+    "ious": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i",
+      "person_id": "asha",
+      "kind": "lent",
+      "amount": 200000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": "",
+      "account_id": "hdfc"
+     }
+    ],
+    "categories": [],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "prepaid",
+      "ends_on": "2026-12-08",
+      "started_on": "2026-11-10",
+      "usual_amount": 29900,
+      "usual_days": 28,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "skin",
+      "name": "Skincare",
+      "kind": "runs_out",
+      "ends_on": "2026-12-26",
+      "started_on": "2026-12-01",
+      "usual_amount": 30000,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ins",
+      "name": "Insurance",
+      "kind": "bill",
+      "ends_on": "2026-12-31",
+      "started_on": "2026-12-01",
+      "usual_amount": 2400000,
+      "usual_days": 365,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cardl",
+      "name": "Card item",
+      "kind": "auto",
+      "ends_on": "2026-12-31",
+      "started_on": "2026-12-01",
+      "usual_amount": 30000,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "start": 5504000,
+    "items": [
+     {
+      "date": "2026-12-07",
+      "name": "Acme",
+      "amount": 7500000,
+      "kind": "source",
+      "meta": "Expected",
+      "ref": "acme"
+     },
+     {
+      "date": "2026-12-08",
+      "name": "Axis bill",
+      "amount": -841600,
+      "kind": "card_bill",
+      "meta": "Statement · card ··4321",
+      "ref": "axis"
+     },
+     {
+      "date": "2026-12-08",
+      "name": "Jio",
+      "amount": -29900,
+      "kind": "lineup",
+      "meta": "Likely renewal",
+      "ref": "jio"
+     },
+     {
+      "date": "2026-12-09",
+      "name": "Education loan EMI",
+      "amount": -1805700,
+      "kind": "owed",
+      "meta": "Must pay",
+      "ref": "loan"
+     },
+     {
+      "date": "2026-12-10",
+      "name": "SIP",
+      "amount": -500000,
+      "kind": "investment",
+      "meta": "Fixed",
+      "ref": "sip"
+     },
+     {
+      "date": "2026-12-12",
+      "name": "Spotify",
+      "amount": -11900,
+      "kind": "subscription",
+      "meta": "Subscription",
+      "ref": "sub"
+     },
+     {
+      "date": "2026-12-20",
+      "name": "Bonus",
+      "amount": 1000000,
+      "kind": "planned",
+      "meta": "Planned",
+      "ref": "bonus"
+     },
+     {
+      "date": "2026-12-22",
+      "name": "Netflix",
+      "amount": -19900,
+      "kind": "lineup",
+      "meta": "Charges itself",
+      "ref": "nf"
+     },
+     {
+      "date": "2026-12-26",
+      "name": "Skincare",
+      "amount": -30000,
+      "kind": "lineup",
+      "meta": "Likely runs out",
+      "ref": "skin"
+     },
+     {
+      "date": "2026-12-30",
+      "name": "Domain",
+      "amount": -90000,
+      "kind": "subscription",
+      "meta": "Subscription",
+      "ref": "y"
+     },
+     {
+      "date": "2026-12-31",
+      "name": "Insurance",
+      "amount": -2400000,
+      "kind": "lineup",
+      "meta": "Bill",
+      "ref": "ins"
+     },
+     {
+      "date": "2027-01-01",
+      "name": "Rent",
+      "amount": -1800000,
+      "kind": "planned",
+      "meta": "Fixed",
+      "ref": "rent"
+     },
+     {
+      "date": "2027-01-01",
+      "name": "Maid",
+      "amount": -300000,
+      "kind": "source",
+      "meta": "Expected",
+      "ref": "ex"
+     }
+    ],
+    "points": [
+     {
+      "date": "2026-12-05",
+      "balance": 5504000
+     },
+     {
+      "date": "2026-12-07",
+      "balance": 13004000
+     },
+     {
+      "date": "2026-12-08",
+      "balance": 12132500
+     },
+     {
+      "date": "2026-12-09",
+      "balance": 10326800
+     },
+     {
+      "date": "2026-12-10",
+      "balance": 9826800
+     },
+     {
+      "date": "2026-12-12",
+      "balance": 9814900
+     },
+     {
+      "date": "2026-12-20",
+      "balance": 10814900
+     },
+     {
+      "date": "2026-12-22",
+      "balance": 10795000
+     },
+     {
+      "date": "2026-12-26",
+      "balance": 10765000
+     },
+     {
+      "date": "2026-12-30",
+      "balance": 10675000
+     },
+     {
+      "date": "2026-12-31",
+      "balance": 8275000
+     },
+     {
+      "date": "2027-01-01",
+      "balance": 6175000
+     }
+    ],
+    "lowest": {
+     "date": "2026-12-05",
+     "balance": 5504000
+    },
+    "end": 6175000
+   }
+  },
+  {
+   "about": "the next 7 days",
+   "today": "2026-12-05",
+   "days": 7,
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 4000000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bob",
+      "name": "Bank of Baroda",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 100000,
+      "archived": false,
+      "sort": 0,
+      "min_balance": 100000
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cash",
+      "name": "Cash",
+      "kind": "cash",
+      "currency": "INR",
+      "opening_balance": 74000,
+      "archived": false,
+      "sort": 0
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "axis",
+      "name": "Axis",
+      "kind": "credit_card",
+      "currency": "INR",
+      "opening_balance": -591600,
+      "archived": false,
+      "sort": 0,
+      "bill_day": 20,
+      "due_day": 8,
+      "credit_limit": 20000000,
+      "last4": "4321"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "paytm",
+      "name": "Paytm",
+      "kind": "upi_wallet",
+      "currency": "INR",
+      "opening_balance": 30000,
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e73",
+      "kind": "expense",
+      "amount": 400000,
+      "currency": "INR",
+      "base_amount": 400000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "",
+      "date": "2026-11-25",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e74",
+      "kind": "expense",
+      "amount": 100000,
+      "currency": "INR",
+      "base_amount": 100000,
+      "rate": "1",
+      "account_id": "axis",
+      "note": "",
+      "date": "2026-12-02",
+      "tags": [],
+      "source": "web"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e75",
+      "kind": "income",
+      "amount": 1500000,
+      "currency": "INR",
+      "base_amount": 1500000,
+      "rate": "1",
+      "account_id": "hdfc",
+      "note": "",
+      "date": "2027-01-02",
+      "tags": [],
+      "source": "web",
+      "source_id": "studio"
+     }
+    ],
+    "shares": [],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "rent",
+      "name": "Rent",
+      "direction": "expense",
+      "amount": 1800000,
+      "currency": "INR",
+      "date": "2026-11-01",
+      "repeat": "monthly",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "bonus",
+      "name": "Bonus",
+      "direction": "income",
+      "amount": 1000000,
+      "currency": "INR",
+      "date": "2026-12-20",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "old",
+      "name": "Old",
+      "direction": "expense",
+      "amount": 500000,
+      "currency": "INR",
+      "date": "2026-11-01",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "q",
+      "name": "Quarterly",
+      "direction": "expense",
+      "amount": 1000,
+      "currency": "INR",
+      "date": "2026-10-15",
+      "repeat": "quarterly",
+      "active": true
+     }
+    ],
+    "sources": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "acme",
+      "name": "Acme",
+      "direction": "income",
+      "expected": 7500000,
+      "day": 7,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "studio",
+      "name": "Studio",
+      "direction": "income",
+      "expected": 1500000,
+      "day": 2,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ex",
+      "name": "Maid",
+      "direction": "expense",
+      "expected": 300000,
+      "day": 1,
+      "grace_days": 3,
+      "recurring": true,
+      "keywords": [],
+      "archived": false
+     }
+    ],
+    "subscriptions": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sub",
+      "name": "Spotify",
+      "amount": 11900,
+      "currency": "INR",
+      "period": "monthly",
+      "next_date": "2026-12-12",
+      "status": "active",
+      "match": "spotify"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "c",
+      "name": "On card",
+      "amount": 11900,
+      "currency": "INR",
+      "period": "monthly",
+      "next_date": "2026-12-12",
+      "status": "active",
+      "match": "spotify",
+      "account_id": "axis"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "y",
+      "name": "Domain",
+      "amount": 90000,
+      "currency": "INR",
+      "period": "yearly",
+      "next_date": "2026-12-30",
+      "status": "active",
+      "match": "spotify"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "x",
+      "name": "Spotify",
+      "amount": 11900,
+      "currency": "INR",
+      "period": "monthly",
+      "next_date": "2026-12-12",
+      "status": "cancelled",
+      "match": "spotify"
+     }
+    ],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "marshall",
+      "name": "Marshall",
+      "kind": "emi",
+      "left": 500000,
+      "must_amount": 250000,
+      "due_day": 20,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "active": true,
+      "months_left": 8
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ahead",
+      "name": "Ahead",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 15,
+      "currency": "INR",
+      "account_id": "bob",
+      "remind_days": 3,
+      "active": true,
+      "paid_until": "2027-01-31"
+     }
+    ],
+    "investments": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "sip",
+      "name": "SIP",
+      "mode": "fixed",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "mf",
+      "name": "SIP",
+      "mode": "choice",
+      "amount": 500000,
+      "day": 10,
+      "currency": "INR",
+      "put_in": 0,
+      "remind_days": 3,
+      "active": true,
+      "account_id": "hdfc"
+     }
+    ],
+    "ious": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "i",
+      "person_id": "asha",
+      "kind": "lent",
+      "amount": 200000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "note": "",
+      "account_id": "hdfc"
+     }
+    ],
+    "categories": [],
+    "lineup": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "nf",
+      "name": "Netflix",
+      "kind": "auto",
+      "ends_on": "2026-12-22",
+      "started_on": "2026-11-22",
+      "usual_amount": 19900,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "jio",
+      "name": "Jio",
+      "kind": "prepaid",
+      "ends_on": "2026-12-08",
+      "started_on": "2026-11-10",
+      "usual_amount": 29900,
+      "usual_days": 28,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "skin",
+      "name": "Skincare",
+      "kind": "runs_out",
+      "ends_on": "2026-12-26",
+      "started_on": "2026-12-01",
+      "usual_amount": 30000,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "ins",
+      "name": "Insurance",
+      "kind": "bill",
+      "ends_on": "2026-12-31",
+      "started_on": "2026-12-01",
+      "usual_amount": 2400000,
+      "usual_days": 365,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "cardl",
+      "name": "Card item",
+      "kind": "auto",
+      "ends_on": "2026-12-31",
+      "started_on": "2026-12-01",
+      "usual_amount": 30000,
+      "usual_days": 30,
+      "currency": "INR",
+      "account_id": "axis",
+      "remind_days": 3,
+      "set_aside": 0,
+      "active": true
+     }
+    ]
+   },
+   "expect": {
+    "start": 5504000,
+    "items": [
+     {
+      "date": "2026-12-07",
+      "name": "Acme",
+      "amount": 7500000,
+      "kind": "source",
+      "meta": "Expected",
+      "ref": "acme"
+     },
+     {
+      "date": "2026-12-08",
+      "name": "Axis bill",
+      "amount": -841600,
+      "kind": "card_bill",
+      "meta": "Statement · card ··4321",
+      "ref": "axis"
+     },
+     {
+      "date": "2026-12-08",
+      "name": "Jio",
+      "amount": -29900,
+      "kind": "lineup",
+      "meta": "Likely renewal",
+      "ref": "jio"
+     },
+     {
+      "date": "2026-12-09",
+      "name": "Education loan EMI",
+      "amount": -1805700,
+      "kind": "owed",
+      "meta": "Must pay",
+      "ref": "loan"
+     },
+     {
+      "date": "2026-12-10",
+      "name": "SIP",
+      "amount": -500000,
+      "kind": "investment",
+      "meta": "Fixed",
+      "ref": "sip"
+     },
+     {
+      "date": "2026-12-12",
+      "name": "Spotify",
+      "amount": -11900,
+      "kind": "subscription",
+      "meta": "Subscription",
+      "ref": "sub"
+     }
+    ],
+    "points": [
+     {
+      "date": "2026-12-05",
+      "balance": 5504000
+     },
+     {
+      "date": "2026-12-07",
+      "balance": 13004000
+     },
+     {
+      "date": "2026-12-08",
+      "balance": 12132500
+     },
+     {
+      "date": "2026-12-09",
+      "balance": 10326800
+     },
+     {
+      "date": "2026-12-10",
+      "balance": 9826800
+     },
+     {
+      "date": "2026-12-12",
+      "balance": 9814900
+     }
+    ],
+    "lowest": {
+     "date": "2026-12-05",
+     "balance": 5504000
+    },
+    "end": 9814900
+   }
+  },
+  {
+   "about": "EMI already paid this month; lowest point",
+   "today": "2026-12-05",
+   "days": 45,
+   "data": {
+    "settings": {
+     "updated_at": "0000000000001:0000:t",
+     "deleted": false,
+     "id": "main",
+     "base_currency": "INR",
+     "grouping": "indian",
+     "fy_start_month": 4,
+     "onboarded": true
+    },
+    "accounts": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "hdfc",
+      "name": "HDFC",
+      "kind": "bank",
+      "currency": "INR",
+      "opening_balance": 200000,
+      "archived": false,
+      "sort": 0
+     }
+    ],
+    "entries": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "e76",
+      "kind": "expense",
+      "amount": 1805700,
+      "currency": "INR",
+      "base_amount": 1805700,
+      "rate": "1",
+      "account_id": "bob",
+      "note": "",
+      "date": "2026-12-02",
+      "tags": [],
+      "source": "web",
+      "for_kind": "owed",
+      "for_id": "loan"
+     }
+    ],
+    "shares": [],
+    "planned": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "big",
+      "name": "Big",
+      "direction": "expense",
+      "amount": 900000,
+      "currency": "INR",
+      "date": "2026-12-10",
+      "repeat": "none",
+      "active": true
+     },
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "in",
+      "name": "In",
+      "direction": "income",
+      "amount": 900000,
+      "currency": "INR",
+      "date": "2026-12-12",
+      "repeat": "none",
+      "active": true
+     }
+    ],
+    "sources": [],
+    "subscriptions": [],
+    "owed": [
+     {
+      "updated_at": "0000000000001:0000:t",
+      "deleted": false,
+      "id": "loan",
+      "name": "Education loan",
+      "kind": "open",
+      "left": 164151300,
+      "must_amount": 1805700,
+      "due_day": 9,
+      "currency": "INR",
+      "account_id": "hdfc",
+      "remind_days": 3,
+      "active": true
+     }
+    ],
+    "investments": [],
+    "ious": [],
+    "categories": [],
+    "lineup": []
+   },
+   "expect": {
+    "start": 200000,
+    "items": [
+     {
+      "date": "2026-12-10",
+      "name": "Big",
+      "amount": -900000,
+      "kind": "planned",
+      "meta": "Planned",
+      "ref": "big"
+     },
+     {
+      "date": "2026-12-12",
+      "name": "In",
+      "amount": 900000,
+      "kind": "planned",
+      "meta": "Planned",
+      "ref": "in"
+     },
+     {
+      "date": "2027-01-09",
+      "name": "Education loan EMI",
+      "amount": -1805700,
+      "kind": "owed",
+      "meta": "Must pay",
+      "ref": "loan"
+     }
+    ],
+    "points": [
+     {
+      "date": "2026-12-05",
+      "balance": 200000
+     },
+     {
+      "date": "2026-12-10",
+      "balance": -700000
+     },
+     {
+      "date": "2026-12-12",
+      "balance": 200000
+     },
+     {
+      "date": "2027-01-09",
+      "balance": -1605700
+     }
+    ],
+    "lowest": {
+     "date": "2027-01-09",
+     "balance": -1605700
+    },
+    "end": -1605700
+   }
+  }
+ ]
+}

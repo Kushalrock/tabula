@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash before Android 12: the Tabula icon centred on note-green. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/tabula_green" />
+    <item android:width="144dp" android:height="144dp" android:gravity="center" android:drawable="@drawable/splash_icon" />
+</layer-list>
