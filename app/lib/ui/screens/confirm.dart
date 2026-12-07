@@ -122,6 +122,12 @@ Future<void> acceptLinked(BuildContext context, WidgetRef ref, Detection d) asyn
   final store = ref.read(storeProvider);
   final l = await pickLink(context, ref, income: d.direction == 'income');
   if (l == null || l.kind == null || l.id == null || !context.mounted) return;
+  if (l.kind == 'source') {
+    // Expected income arrived: tying it to its source stops Free to spend counting it as still coming.
+    await acceptDetection(store, d, extra: {'source_id': l.id});
+    Feel.saved();
+    return;
+  }
   final entry = <String, dynamic>{'for_kind': l.kind, 'for_id': l.id};
   final w = await linkEffects(context, store,
       kind: l.kind!, id: l.id!, amount: d.amount, date: d.date, entry: entry);

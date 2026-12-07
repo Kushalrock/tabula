@@ -93,6 +93,7 @@ class _AddSheetState extends ConsumerState<AddSheet> {
   /// What this money was for (Lineup item, owed, investment, goal, planned), and one-off income.
   String? _forKind;
   String? _forId;
+  String? _sourceId;
   bool _oneOff = false;
   late String _date = localToday();
   late String _currency;
@@ -124,6 +125,7 @@ class _AddSheetState extends ConsumerState<AddSheet> {
       _accountId = e.accountId;
       _forKind = e.forKind;
       _forId = e.forId;
+      _sourceId = e.sourceId;
       _oneOff = e.oneOff ?? false;
       _date = e.date;
       _transfer = e.kind == 'transfer' || e.kind == 'card_payment';
@@ -207,6 +209,7 @@ class _AddSheetState extends ConsumerState<AddSheet> {
       fields['just_me'] = _eventId == null ? null : _justMe;
       fields['for_kind'] = _forKind;
       fields['for_id'] = _forKind == null ? null : _forId;
+      fields['source_id'] = _income ? _sourceId : null;
       fields['one_off'] = _income ? _oneOff : null;
     }
     await _commit(fields);
@@ -358,7 +361,7 @@ class _AddSheetState extends ConsumerState<AddSheet> {
   List<Widget> _keypadBody(TabulaColors c, Store store, Grouping grouping, Color accent) {
     final cats = categoriesByUse(store, _income ? 'income' : 'expense');
     final canSave = (_amount ?? 0) > 0 && _accountId != null;
-    final linked = linkName(store, _forKind, _forId);
+    final linked = linkName(store, _forKind, _forId) ?? (_income ? linkName(store, 'source', _sourceId) : null);
     Widget key(String k) => Expanded(
           child: Padding(
             padding: const EdgeInsets.all(5),
@@ -428,6 +431,7 @@ class _AddSheetState extends ConsumerState<AddSheet> {
                 _categoryId = null;
                 _forKind = null;
                 _forId = null;
+                _sourceId = null;
               })),
           const SizedBox(width: 8),
           if (!_transfer) ...[
@@ -457,11 +461,15 @@ class _AddSheetState extends ConsumerState<AddSheet> {
                 selected: linked != null,
                 fill: accent,
                 onTap: () async {
-                  final l = await pickLink(context, ref, kind: _forKind, id: _forId, income: _income);
+                  final l = await pickLink(context, ref,
+                      kind: _forKind ?? (_sourceId == null ? null : 'source'), id: _forId ?? _sourceId, income: _income);
                   if (l != null) {
                     setState(() {
-                      _forKind = l.kind;
-                      _forId = l.id;
+                      // Expected income is the entry's source, not a for_kind link.
+                      final source = l.kind == 'source';
+                      _sourceId = source ? l.id : (l.kind == null ? null : _sourceId);
+                      _forKind = source ? null : l.kind;
+                      _forId = source ? null : l.id;
                     });
                   }
                 }),

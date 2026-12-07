@@ -32,6 +32,7 @@ String? linkName(Store s, String? kind, String? id) {
     'investment' => s.investment(id)?.name,
     'goal' => s.goal(id)?.name,
     'planned' => s.plannedItem(id)?.name,
+    'source' => s.source(id)?.name,
     _ => null,
   };
 }
@@ -39,7 +40,8 @@ String? linkName(Store s, String? kind, String? id) {
 /// The link picked in [pickLink]. `kind` null = no link.
 typedef Link = ({String? kind, String? id});
 
-/// "Link to…": Lineup / Owed / Investment / Goal / Planned. Null when dismissed.
+/// "Link to…": Lineup / Owed / Investment / Goal / Planned, and for money in the expected income it is
+/// (kind `source`: callers set the entry's `source_id`, not `for_kind`). Null when dismissed.
 Future<Link?> pickLink(BuildContext context, WidgetRef ref, {String? kind, String? id, bool income = false}) {
   final store = ref.read(storeProvider);
   return showSheet<Link>(context, (ctx) {
@@ -53,11 +55,13 @@ Future<Link?> pickLink(BuildContext context, WidgetRef ref, {String? kind, Strin
           onTap: () => Navigator.pop(ctx, (kind: k, id: i)),
         );
     String m(int v, String cur) => formatMoney(v, cur, minor: MinorMode.never);
+    final base = store.settings?.baseCurrency ?? 'INR';
     final lineup = store.lineup.where((i) => i.active).toList();
     final owed = store.owed.where((o) => o.active).toList();
     final inv = store.investments.where((i) => i.active).toList();
     final goals = store.goals;
     final planned = store.planned.where((p) => p.direction == (income ? 'income' : 'expense')).toList();
+    final sources = income ? store.sources.where((x) => x.direction == 'income' && !x.archived).toList() : <Source>[];
     return SheetBody(children: [
       Text('What was it for?', style: serifStyle(28, color: c.ink)),
       const SizedBox(height: 4),
@@ -65,6 +69,11 @@ Future<Link?> pickLink(BuildContext context, WidgetRef ref, {String? kind, Strin
           style: TextStyle(color: c.inkQuiet, fontSize: 13)),
       if (kind != null)
         ListTile(contentPadding: EdgeInsets.zero, title: const Text('No link'), onTap: () => Navigator.pop(ctx, (kind: null, id: null))),
+      if (sources.isNotEmpty) ...[
+        head('Expected income'),
+        for (final x in sources)
+          tile('source', x.id, x.name, x.expected == null ? 'Income' : 'Usually ${m(x.expected!, base)}${x.day == null ? '' : ' · around the ${x.day}'}'),
+      ],
       if (!income && lineup.isNotEmpty) ...[
         head('Comes round · Lineup'),
         for (final i in lineup) tile('lineup', i.id, i.name, 'Usually ${m(i.usualAmount, i.currency)} · ends ${shortDate(i.endsOn)}'),
@@ -85,10 +94,14 @@ Future<Link?> pickLink(BuildContext context, WidgetRef ref, {String? kind, Strin
         head('Planned'),
         for (final p in planned) tile('planned', p.id, p.name, '${m(p.amount, p.currency)} · ${shortDate(p.date)}'),
       ],
-      if (lineup.isEmpty && owed.isEmpty && inv.isEmpty && goals.isEmpty && planned.isEmpty)
+      if (sources.isEmpty && inv.isEmpty && planned.isEmpty && (income || (lineup.isEmpty && owed.isEmpty && goals.isEmpty)))
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 20),
-          child: Text('Nothing to link yet. Add things that come round, loans and investments in the Lineup.', style: TextStyle(color: c.inkQuiet)),
+          child: Text(
+              income
+                  ? 'Nothing to link yet. Add expected income (like Salary) in Coming up, or investments in the Lineup.'
+                  : 'Nothing to link yet. Add things that come round, loans and investments in the Lineup.',
+              style: TextStyle(color: c.inkQuiet)),
         ),
     ]);
   });
