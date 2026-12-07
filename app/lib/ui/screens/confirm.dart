@@ -112,9 +112,9 @@ class _DetectionCard extends ConsumerWidget {
 }
 
 /// Which account a found payment moved, when the message did not say (no last four, or a last four no
-/// account has yet). Asks once, starting with [preferred] (the linked item's account) or the account whose
-/// name matches the sender (HDFCBK → HDFC Savings, BOBSMS → Bank of Baroda), and remembers the last four on
-/// that account so the next message from it needs no question. Null when cancelled.
+/// account has: often the other side, like a loan account). Asks, starting with [preferred] (the linked
+/// item's account) or the account whose name matches the sender (HDFCBK → HDFC Savings, BOBSMS → Bank of
+/// Baroda). Nothing is remembered: the last four may not be the user's own account. Null when cancelled.
 Future<String?> accountFor(BuildContext context, Store store, Detection d, {String? preferred}) async {
   if (d.accountId != null && store.account(d.accountId) != null) return d.accountId;
   final accounts = store.accounts.where((a) => !a.archived).toList();
@@ -131,13 +131,8 @@ Future<String?> accountFor(BuildContext context, Store store, Detection d, {Stri
     context,
     d.direction == 'income' ? 'Which account did it come into?' : 'Which account did it go from?',
     [for (final a in accounts.take(5)) (a.id, a.name)],
-    text: d.last4 == null ? d.snippet : 'The message says ··${d.last4}. Tabula will remember it.',
+    text: d.snippet,
   );
-  if (picked == null) return null;
-  final acc = store.account(picked);
-  if (d.last4 != null && acc != null && (acc.last4 == null || acc.last4!.isEmpty) && acc.kind != 'cash') {
-    await store.write([('account', {'id': picked, 'last4': d.last4})]);
-  }
   return picked;
 }
 
