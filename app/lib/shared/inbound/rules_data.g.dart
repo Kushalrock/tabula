@@ -168,6 +168,14 @@ const rulesJson = r'''
   "ignore": [],
   "patterns": [
    {
+    "direction": "income",
+    "regex": "(?:Rs\\.?|INR)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) deposited in HDFC Bank A/c \\**X*(?<last4>\\d{4}) on [^ ]+ for (?:NEFT|IMPS|RTGS) Cr-[A-Z0-9]+-(?<merchant>[^-]+?)-"
+   },
+   {
+    "direction": "expense",
+    "regex": "Sent Rs\\.?\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?)\\s+From HDFC Bank A/C \\**X*(?<last4>\\d{4})\\s+To (?<merchant>.+?)\\s+On \\d"
+   },
+   {
     "direction": "expense",
     "regex": "Credit Card ending (?<last4>\\d{4}) for (?:Rs\\.?|INR)\\s*(?<amount>\\d[\\d,]*(?:\\.\\d{1,2})?) at (?<merchant>.+?) on \\d"
    },
@@ -208,6 +216,26 @@ const rulesJson = r'''
      "amount": 65000,
      "last4": "1234",
      "merchant": "KABIR MEHTA",
+     "rule": "hdfc"
+    }
+   },
+   {
+    "text": "Update! INR 52,000.00 deposited in HDFC Bank A/c XX1234 on 01-DEC-26 for NEFT Cr-ACME0000123-ACME PVT LTD-Sam Rao-000123456789.Avl bal INR 60,100.00. Cheque deposits in A/C are subject to clearing",
+    "expect": {
+     "direction": "income",
+     "amount": 5200000,
+     "last4": "1234",
+     "merchant": "ACME PVT LTD",
+     "rule": "hdfc"
+    }
+   },
+   {
+    "text": "Sent Rs.250.00\nFrom HDFC Bank A/C *1234\nTo SWIGGY LIMITED\nOn 02/12/26\nRef 123456789012\nNot You?\nCall 18002586161/SMS BLOCK UPI to 7308080808",
+    "expect": {
+     "direction": "expense",
+     "amount": 25000,
+     "last4": "1234",
+     "merchant": "SWIGGY LIMITED",
      "rule": "hdfc"
     }
    }
