@@ -19,7 +19,7 @@ import '../link.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'add_sheet.dart';
-import 'confirm.dart' show acceptLinked;
+import 'confirm.dart' show acceptFound, acceptLinked, accountFor;
 import 'entry_sheet.dart';
 import 'lineup.dart' show renewLineup, stretchLineup;
 
@@ -117,13 +117,12 @@ class _ReviewState extends ConsumerState<ReviewScreen> {
           title: '${d.merchant ?? 'Unknown payee'} ${m(d.amount, d.currency)}',
           meta: '${shortDate(d.date)}${store.account(d.accountId) != null ? ' · ${store.account(d.accountId)!.name}' : ''}',
           actions: [
-            ('Add it', () async {
-              await acceptDetection(store, d);
-              Feel.saved();
-            }, true),
+            ('Add it', () => acceptFound(context, ref, d), true),
             ('Link to…', () => acceptLinked(context, ref, d), false),
             ('Edit', () async {
-              await acceptDetection(store, d);
+              final account = await accountFor(context, store, d);
+              if (account == null) return;
+              await acceptDetection(store, d, extra: {'account_id': account});
               final id = store.detections.where((x) => x.id == d.id).firstOrNull?.entryId;
               final e = store.entry(id);
               if (e != null && context.mounted) await showEntrySheet(context, e);
