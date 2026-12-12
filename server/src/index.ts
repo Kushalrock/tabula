@@ -4,6 +4,8 @@ import { createApp } from "./app.ts";
 import { migrate } from "./db.ts";
 import { daily, fillPendingRates, migrateSubscriptionsToLineup } from "./jobs.ts";
 
+import { startMcp } from "./mcp.ts";
+
 await migrate();
 // Subscriptions are now part of Lineup.
 await migrateSubscriptionsToLineup().catch((e) => console.error("lineup migration", e));
@@ -36,6 +38,8 @@ if (process.env.TABULA_JOBS !== "off") {
   every(24 * 60, "daily", daily);
   every(60, "pending rates", async () => void (await fillPendingRates()));
 }
+
+startMcp();
 
 const port = Number(process.env.PORT ?? 8788);
 export default { port, fetch: app.fetch };

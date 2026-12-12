@@ -7,6 +7,7 @@ import { getTheme, setTheme, type ThemeChoice } from "../theme.ts";
 import { AssistantSettings } from "../Assistant.tsx";
 import { getToken } from "../api.ts";
 import { MerchantRules } from "../Rules.tsx";
+import { McpSettings } from "../McpSettings.tsx";
 import { openTour } from "../Tour.tsx";
 
 export function Settings() {
@@ -63,6 +64,7 @@ export function Settings() {
       </section>
 
       <AssistantSettings />
+      <McpSettings />
 
 
       <section className="section">

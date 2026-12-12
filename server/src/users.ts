@@ -68,6 +68,7 @@ export async function resetPassword(email: string): Promise<string | null> {
       WHERE email = ${normaliseEmail(email)} RETURNING id`;
     if (!u) return null;
     await tx`DELETE FROM sessions WHERE user_id = ${u.id}`;
+    await tx`DELETE FROM mcp_keys WHERE user_id = ${u.id}`;
     return password;
   });
 }

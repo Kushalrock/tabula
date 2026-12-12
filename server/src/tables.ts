@@ -29,6 +29,15 @@ export const sessions = pgTable("sessions", {
   last_used_at: timestamp("last_used_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const mcpKeys = pgTable("mcp_keys", {
+  id: text("id").primaryKey(),
+  user_id: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  label: text("label").notNull(),
+  token_hash: text("token_hash").notNull().unique(),
+  created_at: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  last_used_at: timestamp("last_used_at", { withTimezone: true }),
+});
+
 /** Raw SMS, notifications and emails, kept so a fixed rule can re-read old messages. */
 export const rawMessages = pgTable(
   "raw_messages",

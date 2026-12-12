@@ -28,13 +28,16 @@ services:
       BACKUP_DIR: /data/backups
       FILES_DIR: /data/files
       TABULA_TZ: ${TABULA_TZ:-Asia/Kolkata}
+      TABULA_MCP_ENABLED: ${TABULA_MCP_ENABLED:-false}
+      TABULA_MCP_HOST: "0.0.0.0"
     volumes:
       - data:/data
     expose:
       - "8788"
-    # Publish on the host instead if your reverse proxy runs outside this Compose project:
+    # Uncomment the ports block and the mappings you need.
     # ports:
-    #   - "127.0.0.1:8788:8788"
+    #   - "127.0.0.1:8788:8788"  # web proxy on the host
+    #   - "127.0.0.1:8789:8789"  # MCP client or private proxy on the host
     depends_on:
       db:
         condition: service_healthy

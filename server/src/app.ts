@@ -13,6 +13,7 @@ import { inboundRoutes } from "./inbound/routes.ts";
 import { assistantRoutes } from "./assistant.ts";
 import { fileRoutes } from "./files.ts";
 import { exportRoutes } from "./export.ts";
+import { mcpKeyRoutes } from "./mcp-keys.ts";
 import { mirrorChanges } from "./mirror.ts";
 
 export type Env = { Variables: { user: User; session: SessionRow } };
@@ -147,6 +148,7 @@ export function createApp(opts: { webDist?: string; corsOrigins?: string[] } = {
   authed.route("/", assistantRoutes());
   authed.route("/", fileRoutes());
   authed.route("/", exportRoutes());
+  authed.route("/", mcpKeyRoutes());
   api.route("/", authOnly);
   api.route("/", authed);
   app.route("/api", api);

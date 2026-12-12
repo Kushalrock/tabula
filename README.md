@@ -122,6 +122,11 @@ You can switch later in Settings › Where your data lives (export, then import;
 Download the APK from the [Releases](../../releases) page if one is published, or build it yourself:
 `cd app && flutter build apk --release`.
 
+## MCP dashboard integration
+
+The self-hosted server can optionally expose read-only finance summaries for a life dashboard
+or assistant. See [MCP setup and keys](docs/MCP.md).
+
 ## Development
 
 Requirements: [Bun](https://bun.sh) 1.3+, Docker (for Postgres), and for the app Flutter (stable) with the

@@ -5,11 +5,14 @@
 import { client, migrate } from "./db.ts";
 import { EMAIL, createUser, findUser, listUsers, normaliseEmail, removeUser, resetPassword } from "./users.ts";
 
+import { manageMcpKeys, mcpUsage } from "./mcp-keys.ts";
+
 const USAGE = `Usage:
   tabula user add <email>             Create an account with a starting password
   tabula user reset-password <email>  New starting password; signs out everywhere
   tabula user list                    Accounts and when each was last seen
-  tabula user remove <email>          Delete the account and all its data`;
+  tabula user remove <email>          Delete the account and all its data
+${mcpUsage}`;
 
 const fmt = (d: Date | null) => (d ? new Date(d).toISOString().replace("T", " ").slice(0, 16) : "never");
 
@@ -21,6 +24,10 @@ async function confirm(question: string): Promise<boolean> {
 
 async function main(argv: string[]): Promise<number> {
   const [group, cmd, rawEmail, ...rest] = argv;
+  if (group === "mcp" && cmd && rawEmail) {
+    await migrate();
+    return manageMcpKeys(cmd, normaliseEmail(rawEmail), rest.join(" "));
+  }
   if (group !== "user" || !cmd) {
     console.log(USAGE);
     return group ? 1 : 0;

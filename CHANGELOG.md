@@ -1,5 +1,11 @@
 # What's new
 
+## v0.2.0 — December 2026
+
+- Optional, read-only MCP tools give dashboards and assistants Tabula’s finance summaries.
+- Create and revoke per-client access keys from web Settings. The separate MCP listener is off by default.
+- Improved HDFC deposit and UPI detection, linked received payments to expected income, and added an account picker when a detected payment leaves the account unclear.
+
 ## v0.1.0 — December 2026
 
 The first public release. Tabula now centres on one question: **how much is really free to spend till
